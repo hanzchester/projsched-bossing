@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Planner — Gantt Schedule</title>
+<style>
+:root{--blue:#2563eb;--blue2:#1d4ed8;--bg:#f5f7fb;--line:#dfe3ea;--text:#172033;--muted:#687386;--panel:#fff;--critical:#dc2626;--green:#16a34a}
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:var(--text);background:var(--bg);overflow:hidden}
+.top{height:58px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;gap:18px}
+.logo{font-weight:700;font-size:18px;color:#1f2937}.logo span{color:var(--blue)}
+.project{font-size:14px;color:var(--muted);border-left:1px solid var(--line);padding-left:18px}
+.actions{margin-left:auto;display:flex;gap:8px}.btn{border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:6px;cursor:pointer;font-size:13px}.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.btn:hover{filter:brightness(.97)}
+.toolbar{height:52px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 14px;gap:7px}
+.sep{height:28px;border-left:1px solid var(--line);margin:0 5px}.toolbar select,.toolbar input{height:32px;border:1px solid var(--line);border-radius:5px;padding:0 8px;background:#fff}
+.layout{height:calc(100vh - 110px);display:flex;overflow:hidden}
+.left{width:1000px;min-width:1000px;background:#fff;border-right:2px solid #cfd5df;display:flex;flex-direction:column}
+.grid-head,.grid-row{display:grid;grid-template-columns:38px 30px 1fr 58px 95px 95px 80px 58px 58px 58px 58px 70px 58px;align-items:center}
+.grid-head{height:42px;background:#f8fafc;border-bottom:1px solid var(--line);font-size:11px;font-weight:700;color:#667085;text-transform:uppercase}
+.grid-row{height:38px;border-bottom:1px solid #edf0f4;font-size:12px}
+.grid-row:hover{background:#f8fbff}.cell{padding:0 7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.center{text-align:center}.task-name{font-weight:500}
+.summary .task-name{font-weight:700}.indent{padding-left:24px}.toggle{cursor:pointer;color:#667085;font-weight:700}
+.grid-row input,.grid-row select{width:100%;height:28px;border:1px solid transparent;background:transparent;padding:3px;font:inherit;color:inherit}.grid-row input:focus,.grid-row select:focus{border-color:#93c5fd;background:#fff;outline:none}
+.right{flex:1;overflow:auto;background:#fff}.timeline{position:relative;min-width:1400px}.dates{height:42px;display:flex;border-bottom:1px solid var(--line);position:sticky;top:0;background:#f8fafc;z-index:5}.date{width:52px;min-width:52px;border-right:1px solid #e8ebef;text-align:center;font-size:10px;padding-top:6px;color:#667085}.date strong{display:block;color:#344054;font-size:11px}
+.gantt-row{height:38px;border-bottom:1px solid #edf0f4;position:relative;background-image:repeating-linear-gradient(to right,transparent 0,transparent 51px,#eef1f5 52px)}
+.gantt-row.today{background-color:#fbfdff}
+.bar{position:absolute;height:22px;top:8px;border-radius:4px;background:#3b82f6;box-shadow:inset 0 -1px rgba(0,0,0,.08);cursor:pointer}.bar.summary{background:#475569;height:18px;top:10px;border-radius:3px}.bar.milestone{width:16px!important;height:16px;transform:rotate(45deg);top:11px;background:#7c3aed;border-radius:2px}.bar.critical{background:var(--critical)}.bar .progress{height:100%;background:rgba(0,0,0,.18);border-radius:4px 0 0 4px}.bar-label{position:absolute;left:100%;margin-left:6px;top:2px;white-space:nowrap;font-size:11px;color:#475467}
+.link{position:absolute;height:1px;background:#94a3b8;transform-origin:left center;z-index:2}.link:after{content:"";position:absolute;right:-4px;top:-3px;border-left:5px solid #94a3b8;border-top:3px solid transparent;border-bottom:3px solid transparent}
+.status{height:28px;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;padding:0 16px;font-size:11px;color:var(--muted);gap:18px}.pill{padding:3px 7px;border-radius:10px;background:#eef2ff;color:#3730a3}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><span>▦</span> Project Planner</div>
+  <div class="project" id="projectName">Construction Project Schedule</div>
+  <div class="actions"><button class="btn" onclick="newProject()">New</button><button class="btn" onclick="saveProject()">Save</button><button class="btn" onclick="exportCSV()">Export CSV</button><button class="btn" onclick="exportPDF()">Export PDF</button></div>
+</header>
+<div class="toolbar">
+  <button class="btn primary" onclick="addTask()">＋ Task</button>
+  <button class="btn" onclick="addMilestone()">◆ Milestone</button>
+  <button class="btn" onclick="indentTask()">→ Indent</button>
+  <button class="btn" onclick="outdentTask()">← Outdent</button>
+  <button class="btn" onclick="deleteTask()">Delete</button>
+  <div class="sep"></div>
+  <button class="btn" onclick="linkTasks()">Link</button>
+  <button class="btn" onclick="unlinkTasks()">Unlink</button><button class="btn primary" onclick="calculateCriticalPath()">Calculate Critical Path</button>
+  <div class="sep"></div>
+  <label style="font-size:12px;color:#667085">Zoom</label>
+  <select id="zoom" onchange="render()"><option value="52">Day</option><option value="26">Week</option><option value="13">2 Weeks</option></select>
+  <button class="btn" onclick="goToday()">Today</button>
+</div>
+<div class="layout">
+  <section class="left">
+    <div class="grid-head"><div class="cell">#</div><div></div><div class="cell">Task Name</div><div class="cell">Duration</div><div class="cell">Start</div><div class="cell">Finish</div><div class="cell">Predecessor</div><div class="cell">ES</div><div class="cell">EF</div><div class="cell">LS</div><div class="cell">LF</div><div class="cell">Total Float</div><div class="cell">Critical?</div></div>
+    <div id="grid"></div>
+  </section>
+  <section class="right" id="scrollPane">
+    <div class="timeline" id="timeline">
+      <div class="dates" id="dates"></div>
+      <div id="gantt"></div>
+    </div>
+  </section>
+</div>
+<div class="status"><span id="taskCount">0 tasks</span><span id="duration">Project duration: —</span><span class="pill" id="complete">0% complete</span></div>
+
+<script>
+const DAY=86400000;
+let tasks=[
+{id:1,name:"Pre-Construction",start:"2026-08-03",duration:12,level:0,summary:true,progress:100},
+{id:2,name:"Site Investigation",start:"2026-08-03",duration:4,level:1,progress:100,pred:""},
+{id:3,name:"Permits & Mobilization",start:"2026-08-07",duration:8,level:1,progress:65,pred:"2"},
+{id:4,name:"Foundation Works",start:"2026-08-19",duration:24,level:0,summary:true,progress:35},
+{id:5,name:"Excavation",start:"2026-08-19",duration:6,level:1,progress:80,pred:"3"},
+{id:6,name:"Footings",start:"2026-08-25",duration:8,level:1,progress:25,pred:"5"},
+{id:7,name:"Foundation Walls",start:"2026-09-04",duration:10,level:1,progress:0,pred:"6"},
+{id:8,name:"Structural Works",start:"2026-09-18",duration:35,level:0,summary:true,progress:0},
+{id:9,name:"Ground Floor Columns",start:"2026-09-18",duration:8,level:1,progress:0,pred:"7"},
+{id:10,name:"Ground Floor Slab",start:"2026-09-28",duration:7,level:1,progress:0,pred:"9"}
+];
+let selected=new Set([2]); let nextId=11;
+
+function d(s){return new Date(s+"T00:00:00")}
+function iso(x){return x.toISOString().slice(0,10)}
+function fmt(x){return x.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}
+function finish(t){let x=d(t.start);x.setDate(x.getDate()+t.duration-1);return x}
+function allDates(){let min=new Date("2026-08-01"), max=new Date("2026-10-31");return {min,max}}
+function render(){
+  renderGrid(); renderTimeline(); updateStatus();
+}
+function renderGrid(){
+ const g=document.getElementById("grid");g.innerHTML="";
+ tasks.forEach((t,i)=>{
+   const r=document.createElement("div");r.className="grid-row"+(t.summary?" summary":"");r.onclick=e=>{if(!e.target.matches("input,select")) selectTask(t.id,e.ctrlKey||e.metaKey)};
+   const chk=selected.has(t.id)?"✓":"";
+   r.innerHTML=`<div class="cell center">${i+1}</div><div class="cell center toggle">${t.summary?"▾":""}</div>
+   <div class="cell"><input class="task-name" value="${esc(t.name)}" onchange="edit(${t.id},'name',this.value)" style="padding-left:${t.level*16+3}px"></div>
+   <div class="cell"><input type="number" min="1" value="${t.duration}" onchange="edit(${t.id},'duration',+this.value)"></div>
+   <div class="cell"><input type="date" value="${t.start}" onchange="edit(${t.id},'start',this.value)"></div>
+   <div class="cell"><input type="date" value="${iso(finish(t))}" onchange="changeFinish(${t.id},this.value)"></div>
+   <div class="cell"><input value="${t.pred||""}" onchange="edit(${t.id},'pred',this.value)" placeholder="—"></div>`;
+   r.style.background=selected.has(t.id)?"#eaf2ff":"";g.appendChild(r);
+ });
+}
+function renderTimeline(){
+ const {min,max}=allDates(), dates=document.getElementById("dates"), gantt=document.getElementById("gantt"), z=+document.getElementById("zoom").value;
+ dates.innerHTML="";gantt.innerHTML=""; document.getElementById("timeline").style.minWidth=((Math.round((max-min)/DAY)+1)*z)+"px";
+ for(let x=new Date(min);x<=max;x.setDate(x.getDate()+1)){let el=document.createElement("div");el.className="date";el.style.width=z+"px";el.style.minWidth=z+"px";el.innerHTML=`${x.getDate()}<strong>${x.getDate()==1?x.toLocaleDateString("en-US",{month:"short"}):""}</strong>`;dates.appendChild(el)}
+ tasks.forEach(t=>{
+   let row=document.createElement("div");row.className="gantt-row";
+   let start=Math.round((d(t.start)-min)/DAY)*z, width=Math.max(t.duration*z-4,16);
+   let bar=document.createElement("div");bar.className="bar "+(t.summary?"summary":"")+(t.critical?" critical":"")+(t.duration===0?" milestone":"");bar.style.left=start+"px";bar.style.width=width+"px";bar.title=`${t.name} • ${t.duration}d`;
+   if(t.duration>0)bar.innerHTML=`<div class="progress" style="width:${t.progress||0}%"></div>${t.duration*z>90?`<span class="bar-label">${esc(t.name)}</span>`:""}`;
+   bar.onclick=e=>{e.stopPropagation();selectTask(t.id,e.ctrlKey||e.metaKey)};row.appendChild(bar);gantt.appendChild(row);
+ });
+}
+function selectTask(id,multi){if(!multi)selected.clear();selected.add(id);renderGrid();renderTimeline()}
+function edit(id,k,v){let t=tasks.find(x=>x.id===id);t[k]=v;if(k==="start")autoSchedule();calculateCriticalPath()}
+function changeFinish(id,v){let t=tasks.find(x=>x.id===id);t.duration=Math.max(1,Math.round((d(v)-d(t.start))/DAY)+1);render()}
+function addTask(){let pred=[...selected][0]||"";let start=pred?iso(new Date(finish(tasks.find(t=>t.id===pred))).getTime()+DAY):"2026-08-01";let t={id:nextId++,name:"New Task",start,duration:5,level:1,progress:0,pred:String(pred)};tasks.push(t);selectTask(t.id);render()}
+function addMilestone(){let t={id:nextId++,name:"Milestone",start:"2026-10-01",duration:1,level:0,milestone:true,progress:0};tasks.push(t);selectTask(t.id);render()}
+function deleteTask(){if(!selected.size)return;tasks=tasks.filter(t=>!selected.has(t.id));selected.clear();render()}
+function indentTask(){tasks.filter(t=>selected.has(t.id)).forEach(t=>t.level=Math.min(3,t.level+1));render()}
+function outdentTask(){tasks.filter(t=>selected.has(t.id)).forEach(t=>t.level=Math.max(0,t.level-1));render()}
+function linkTasks(){let a=[...selected];if(a.length<2){alert("Select two tasks using Ctrl/Cmd-click, then choose Link.");return}tasks.find(t=>t.id===a[1]).pred=String(a[0]);autoSchedule();render()}
+function unlinkTasks(){tasks.filter(t=>selected.has(t.id)).forEach(t=>t.pred="");calculateCriticalPath()}
+
+function calculateCriticalPath(){
+ const active=tasks.filter(t=>!t.summary);
+ if(!active.length)return;
+ const byId=new Map(active.map(t=>[String(t.id),t]));
+ const preds=t=>String(t.pred||"").split(",").map(x=>x.trim()).filter(Boolean).map(id=>byId.get(id)).filter(Boolean);
+ const memo=new Map(), visiting=new Set();
+ function forward(t){
+   if(memo.has(t.id))return memo.get(t.id);
+   if(visiting.has(t.id))throw new Error("Circular dependency");
+   visiting.add(t.id); let ps=preds(t), es=ps.length?Math.max(...ps.map(p=>forward(p).EF)):0, EF=es+t.duration;
+   visiting.delete(t.id); const v={ES:es,EF}; memo.set(t.id,v); return v;
+ }
+ try{active.forEach(forward)}catch(e){alert("Cannot calculate CPM: circular predecessor links detected.");return}
+ active.forEach(t=>Object.assign(t,memo.get(t.id)));
+ const projectFinish=Math.max(...active.map(t=>t.EF));
+ const succ=new Map(active.map(t=>[t.id,[]])); active.forEach(t=>preds(t).forEach(p=>succ.get(p.id).push(t)));
+ const order=[...active].sort((a,b)=>b.EF-a.EF);
+ order.forEach(t=>{let ss=succ.get(t.id), LF=ss.length?Math.min(...ss.map(x=>x.LS)):projectFinish; t.LF=LF;t.LS=LF-t.duration;t.float=t.LS-t.ES;t.critical=t.float===0;});
+ const projectStart=new Date(Math.min(...active.map(t=>d(t.start))));
+ active.forEach(t=>{let x=new Date(projectStart);x.setDate(x.getDate()+t.ES);t.start=iso(x)});
+ tasks.filter(t=>t.summary).forEach(t=>{let children=active.filter(x=>x.level>t.level); if(children.length){t.critical=false;}});
+ render();
+}
+function autoSchedule(){for(let pass=0;pass<tasks.length;pass++)tasks.forEach(t=>{if(t.pred){let p=tasks.find(x=>x.id===+String(t.pred).split(",")[0]);if(p){let s=new Date(finish(p));s.setDate(s.getDate()+1);if(d(t.start)<s)t.start=iso(s)}}})}
+function updateStatus(){let active=tasks.filter(t=>!t.summary),total=active.reduce((a,t)=>a+t.duration,0),done=active.reduce((a,t)=>a+t.duration*(t.progress||0)/100,0);document.getElementById("taskCount").textContent=tasks.length+" tasks";document.getElementById("complete").textContent=Math.round(done/total*100||0)+"% complete";let starts=tasks.map(t=>d(t.start)),ends=tasks.map(finish);document.getElementById("duration").textContent=`Project duration: ${Math.round((Math.max(...ends)-Math.min(...starts))/DAY)+1} days`}
+function goToday(){document.getElementById("scrollPane").scrollLeft=Math.max(0,Math.round((new Date()-new Date("2026-08-01"))/DAY)*+document.getElementById("zoom").value-180)}
+function newProject(){if(confirm("Clear the current schedule and start a new project?")){tasks=[];selected.clear();render()}}
+function saveProject(){localStorage.setItem("projectPlanner",JSON.stringify(tasks));alert("Schedule saved in this browser.")}
+function exportCSV(){let csv="ID,Task Name,Duration,Start,Finish,Predecessor,Progress\\n"+tasks.map(t=>[t.id,`"${t.name.replaceAll('"','""')}"`,t.duration,t.start,iso(finish(t)),t.pred||"",t.progress||0].join(",")).join("\\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="project-schedule.csv";a.click()}
+
+function exportPDF(){
+  const title=document.getElementById("projectName").textContent;
+  const rows=tasks.map((t,i)=>`<tr><td>${i+1}</td><td style="padding-left:${t.level*18+6}px">${esc(t.name)}</td><td>${t.duration}</td><td>${t.start}</td><td>${iso(finish(t))}</td><td>${t.pred||"—"}</td><td>${t.progress||0}%</td></tr>`).join("");
+  const win=window.open("","_blank");
+  if(!win){alert("Please allow pop-ups for PDF export.");return}
+  win.document.write(`<!doctype html><html><head><title>${esc(title)}</title><style>
+  @page{size:A4 landscape;margin:12mm}body{font-family:Arial,sans-serif;color:#172033}h1{font-size:20px;margin:0 0 4px}p{font-size:11px;color:#667085;margin:0 0 14px}
+  table{width:100%;border-collapse:collapse;font-size:9px}th{background:#eef2f7;text-align:left}th,td{border:1px solid #d9dee7;padding:5px} .bar{height:9px;background:#3b82f6;border-radius:3px}.critical{background:#dc2626}.summary{font-weight:700;background:#f8fafc}
+  .footer{margin-top:10px;font-size:9px;color:#667085}</style></head><body>
+  <h1>${esc(title)}</h1><p>Project Schedule — Generated ${new Date().toLocaleString()}</p>
+  <table><thead><tr><th>#</th><th>Task Name</th><th>Duration (days)</th><th>Start</th><th>Finish</th><th>Predecessor</th><th>Progress</th></tr></thead><tbody>${rows}</tbody></table>
+  <div class="footer">Generated by Project Planner</div>
+  <script>window.onload=()=>{window.print();setTimeout(()=>window.close(),500)}<\/script></body></html>`);
+  win.document.close();
+}
+function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll('"',"&quot;")}
+calculateCriticalPath();goToday();
+</script>
+</body>
+</html>
