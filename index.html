@@ -33,6 +33,7 @@
 
 <style>
 .login-screen{position:fixed;inset:0;background:linear-gradient(135deg,#f5f7fb,#e8eef9);display:flex;align-items:center;justify-content:center;z-index:99999;padding:20px}.login-card{width:min(390px,100%);background:#fff;border:1px solid #dfe3ea;border-radius:14px;padding:32px;box-shadow:0 18px 50px rgba(23,32,51,.14);text-align:center}.login-logo{font-size:28px;font-weight:800;margin-bottom:6px}.login-logo span{color:#2563eb}.login-sub{font-size:13px;color:#687386;margin-bottom:24px}.login-card label{display:block;text-align:left;font-size:12px;font-weight:700;color:#475467;margin:14px 0 6px}.login-card input{width:100%;height:42px;border:1px solid #dfe3ea;border-radius:7px;padding:0 12px;font-size:14px}.login-card input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}.login-card button{width:100%;margin-top:20px;height:42px;border:0;border-radius:7px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}.login-error{min-height:18px;margin-top:12px;font-size:12px;color:#dc2626}.login-screen.hidden{display:none}body.locked{overflow:hidden}.private-badge{font-size:10px;color:#687386;margin-top:18px}
+#saveStatus{font-size:12px;color:#2f7d32;min-width:58px;text-align:right;display:inline-block}
 </style>
 </head>
 <body>
@@ -55,7 +56,7 @@
 <header class="top">
   <div class="logo"><span>▦</span> Project Planner</div>
   <div class="project" id="projectName">Construction Project Schedule</div>
-  <div class="actions"><button class="btn" onclick="newProject()">New</button><button class="btn" onclick="saveProject()">Save</button><button class="btn" onclick="exportCSV()">Export CSV</button><button class="btn" onclick="exportPDF()">Export PDF</button></div>
+  <div class="actions"><span id="saveStatus" aria-live="polite"></span><button class="btn" onclick="newProject()">New</button><button class="btn" onclick="saveProject()">Save</button><button class="btn" onclick="exportCSV()">Export CSV</button><button class="btn" onclick="exportPDF()">Export PDF</button></div>
 </header>
 <div class="toolbar">
   <button class="btn primary" onclick="addTask()">＋ Task</button>
@@ -146,7 +147,21 @@ const STORAGE_KEY="bossingProjectPlannerPPT_v2";
 try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");if(Array.isArray(saved)&&saved.length>0)tasks=saved;}catch(e){}
 let selected=new Set([tasks.find(t=>!t.summary)?.id||tasks[0]?.id].filter(Boolean)); let nextId=Math.max(0,...tasks.map(t=>t.id||0))+1;
 
-function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(tasks));}catch(e){}}
+function persist(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(tasks));
+    showSaved();
+  }catch(e){
+    console.error("Could not save project locally:",e);
+  }
+}
+function showSaved(){
+  const el=document.getElementById("saveStatus");
+  if(!el)return;
+  el.textContent="Saved ✓";
+  clearTimeout(window.__saveStatusTimer);
+  window.__saveStatusTimer=setTimeout(()=>{if(el)el.textContent=""},2200);
+}
 function d(s){return new Date(s+"T00:00:00")}
 function iso(x){return x.toISOString().slice(0,10)}
 function fmt(x){return x.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}
@@ -182,8 +197,24 @@ function renderTimeline(){
  });
 }
 function selectTask(id,multi){if(!multi)selected.clear();selected.add(id);renderGrid();renderTimeline()}
-function edit(id,k,v){let t=tasks.find(x=>x.id===id);t[k]=v;if(k==="start")autoSchedule();calculateCriticalPath()}
-function changeFinish(id,v){let t=tasks.find(x=>x.id===id);t.duration=Math.max(1,Math.round((d(v)-d(t.start))/DAY)+1);render()}
+function edit(id,k,v){
+  const t=tasks.find(x=>x.id===id);
+  if(!t)return;
+  t[k]=v;
+  if(k==="duration")t.duration=Math.max(1,Number(v)||1);
+  if(k==="start")autoSchedule();
+  // Recalculate CPM after any task edit, but keep the PPT planned Start/Finish dates.
+  calculateCriticalPath();
+  // calculateCriticalPath() calls render(), and render() calls persist().
+  // This explicit fallback guarantees the edit is stored even if CPM cannot run.
+  persist();
+}
+function changeFinish(id,v){
+  const t=tasks.find(x=>x.id===id);if(!t)return;
+  t.duration=Math.max(1,Math.round((d(v)-d(t.start))/DAY)+1);
+  calculateCriticalPath();
+  persist();
+}
 function addTask(){let pred=[...selected][0]||"";let start=pred?iso(new Date(finish(tasks.find(t=>t.id===pred))).getTime()+DAY):"2026-08-01";let t={id:nextId++,name:"New Task",start,duration:5,level:1,progress:0,pred:String(pred)};tasks.push(t);selectTask(t.id);render()}
 function addMilestone(){let t={id:nextId++,name:"Milestone",start:"2026-10-01",duration:1,level:0,milestone:true,progress:0};tasks.push(t);selectTask(t.id);render()}
 function deleteTask(){if(!selected.size)return;tasks=tasks.filter(t=>!selected.has(t.id));selected.clear();render()}
@@ -235,7 +266,7 @@ function calculateCriticalPath(){
 function updateStatus(){let active=tasks.filter(t=>!t.summary),total=active.reduce((a,t)=>a+t.duration,0),done=active.reduce((a,t)=>a+t.duration*(t.progress||0)/100,0);document.getElementById("taskCount").textContent=tasks.length+" tasks";document.getElementById("complete").textContent=Math.round(done/total*100||0)+"% complete";let starts=tasks.map(t=>d(t.start)),ends=tasks.map(finish);document.getElementById("duration").textContent=`Project duration: ${Math.round((Math.max(...ends)-Math.min(...starts))/DAY)+1} days`}
 function goToday(){document.getElementById("scrollPane").scrollLeft=Math.max(0,Math.round((new Date()-new Date("2026-08-01"))/DAY)*+document.getElementById("zoom").value-180)}
 function newProject(){if(confirm("Reset this planner to the original BOSSING CPM schedule? Your current saved changes will be replaced.")){tasks=JSON.parse(JSON.stringify(DEFAULT_TASKS));selected=new Set([tasks.find(t=>!t.summary)?.id||tasks[0]?.id].filter(Boolean));nextId=Math.max(...tasks.map(t=>t.id))+1;calculateCriticalPath();}}
-function saveProject(){localStorage.setItem(STORAGE_KEY,JSON.stringify(tasks));alert("Schedule saved in this browser.")}
+function saveProject(){persist();alert("Schedule saved in this browser.")}
 function exportCSV(){let csv="ID,Task Name,Duration,Start,Finish,Predecessor,Progress\\n"+tasks.map(t=>[t.id,`"${t.name.replaceAll('"','""')}"`,t.duration,t.start,iso(finish(t)),t.pred||"",t.progress||0].join(",")).join("\\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="project-schedule.csv";a.click()}
 
 function exportPDF(){
