@@ -29,8 +29,29 @@
 .status{height:28px;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;padding:0 16px;font-size:11px;color:var(--muted);gap:18px}.pill{padding:3px 7px;border-radius:10px;background:#eef2ff;color:#3730a3}
 .empty{padding:40px;text-align:center;color:var(--muted)}
 </style>
+
+<style>
+.login-screen{position:fixed;inset:0;background:linear-gradient(135deg,#f5f7fb,#e8eef9);display:flex;align-items:center;justify-content:center;z-index:99999;padding:20px}.login-card{width:min(390px,100%);background:#fff;border:1px solid #dfe3ea;border-radius:14px;padding:32px;box-shadow:0 18px 50px rgba(23,32,51,.14);text-align:center}.login-logo{font-size:28px;font-weight:800;margin-bottom:6px}.login-logo span{color:#2563eb}.login-sub{font-size:13px;color:#687386;margin-bottom:24px}.login-card label{display:block;text-align:left;font-size:12px;font-weight:700;color:#475467;margin:14px 0 6px}.login-card input{width:100%;height:42px;border:1px solid #dfe3ea;border-radius:7px;padding:0 12px;font-size:14px}.login-card input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}.login-card button{width:100%;margin-top:20px;height:42px;border:0;border-radius:7px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}.login-error{min-height:18px;margin-top:12px;font-size:12px;color:#dc2626}.login-screen.hidden{display:none}body.locked{overflow:hidden}.private-badge{font-size:10px;color:#687386;margin-top:18px}
+</style>
 </head>
 <body>
+
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo"><span>▦</span> Project Planner</div>
+    <div class="login-sub">Private Access — BOSSING CPM</div>
+    <form onsubmit="return loginProject(event)">
+      <label for="loginName">Name</label>
+      <input id="loginName" type="text" autocomplete="username" required autofocus>
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" required>
+      <button type="submit">LOGIN</button>
+      <div class="login-error" id="loginError"></div>
+    </form>
+    <div class="private-badge">Private project schedule</div>
+  </div>
+</div>
+
 <header class="top">
   <div class="logo"><span>▦</span> Project Planner</div>
   <div class="project" id="projectName">Construction Project Schedule</div>
@@ -67,24 +88,65 @@
 <script>
 const DAY=86400000;
 let tasks=[
-{id:1,name:"Pre-Construction",start:"2026-08-03",duration:12,level:0,summary:true,progress:100},
-{id:2,name:"Site Investigation",start:"2026-08-03",duration:4,level:1,progress:100,pred:""},
-{id:3,name:"Permits & Mobilization",start:"2026-08-07",duration:8,level:1,progress:65,pred:"2"},
-{id:4,name:"Foundation Works",start:"2026-08-19",duration:24,level:0,summary:true,progress:35},
-{id:5,name:"Excavation",start:"2026-08-19",duration:6,level:1,progress:80,pred:"3"},
-{id:6,name:"Footings",start:"2026-08-25",duration:8,level:1,progress:25,pred:"5"},
-{id:7,name:"Foundation Walls",start:"2026-09-04",duration:10,level:1,progress:0,pred:"6"},
-{id:8,name:"Structural Works",start:"2026-09-18",duration:35,level:0,summary:true,progress:0},
-{id:9,name:"Ground Floor Columns",start:"2026-09-18",duration:8,level:1,progress:0,pred:"7"},
-{id:10,name:"Ground Floor Slab",start:"2026-09-28",duration:7,level:1,progress:0,pred:"9"}
+{id:1,name:"SITE PREPARATION",start:"2026-08-01",duration:20,level:0,summary:true,progress:0},
+{id:2,name:"Site Clearing",start:"2026-08-01",duration:5,level:1,summary:false,progress:0},
+{id:3,name:"Site Surveying and Layout",start:"2026-08-03",duration:6,level:1,summary:false,progress:0},
+{id:4,name:"Mobilization",start:"2026-08-01",duration:10,level:1,summary:false,progress:0},
+{id:5,name:"Site Access and Delivery Planning",start:"2026-08-08",duration:8,level:1,summary:false,progress:0,pred:"2,3,4"},
+{id:6,name:"JIT Material Planning",start:"2026-08-12",duration:9,level:1,summary:false,progress:0,pred:"5"},
+{id:7,name:"Safety Implementation",start:"2026-08-01",duration:20,level:1,summary:false,progress:0},
+{id:8,name:"FOUNDATION WORKS",start:"2026-08-21",duration:30,level:0,summary:true,progress:0},
+{id:9,name:"Excavation",start:"2026-08-21",duration:10,level:1,summary:false,progress:0,pred:"2,3,4,5,6"},
+{id:10,name:"Subgrade Preparation",start:"2026-08-27",duration:8,level:1,summary:false,progress:0,pred:"9"},
+{id:11,name:"Reinforcement Installation",start:"2026-08-31",duration:10,level:1,summary:false,progress:0,pred:"10"},
+{id:12,name:"Formwork Installation",start:"2026-09-04",duration:9,level:1,summary:false,progress:0,pred:"11"},
+{id:13,name:"Concrete Curing",start:"2026-09-13",duration:6,level:1,summary:false,progress:0,pred:"12"},
+{id:14,name:"Backfilling and Compaction",start:"2026-09-16",duration:4,level:1,summary:false,progress:0,pred:"13"},
+{id:15,name:"STRUCTURAL WORKS",start:"2026-09-20",duration:50,level:0,summary:true,progress:0},
+{id:16,name:"Column Reinforcement",start:"2026-09-20",duration:15,level:1,summary:false,progress:0,pred:"14"},
+{id:17,name:"Column Formwork and Concrete",start:"2026-09-30",duration:15,level:1,summary:false,progress:0,pred:"16"},
+{id:18,name:"Beam Reinforcement",start:"2026-10-07",duration:15,level:1,summary:false,progress:0,pred:"17"},
+{id:19,name:"Beam Formwork and Concrete",start:"2026-10-15",duration:15,level:1,summary:false,progress:0,pred:"18"},
+{id:20,name:"Precast Slab Delivery",start:"2026-10-23",duration:11,level:1,summary:false,progress:0,pred:"6,19"},
+{id:21,name:"Joint and Connection Works",start:"2026-11-02",duration:6,level:1,summary:false,progress:0,pred:"20"},
+{id:22,name:"Structural Inspection",start:"2026-11-06",duration:3,level:1,summary:false,progress:0,pred:"21"},
+{id:23,name:"ROOFING WORKS",start:"2026-11-09",duration:20,level:0,summary:true,progress:0},
+{id:24,name:"Roof Framing Preparation",start:"2026-11-09",duration:4,level:1,summary:false,progress:0,pred:"22"},
+{id:25,name:"Optimized Steel Roof Framing",start:"2026-11-11",duration:10,level:1,summary:false,progress:0,pred:"24"},
+{id:26,name:"Roof Sheet Installation",start:"2026-11-17",duration:8,level:1,summary:false,progress:0,pred:"25"},
+{id:27,name:"Flashing and Roof Accessories",start:"2026-11-21",duration:6,level:1,summary:false,progress:0,pred:"26"},
+{id:28,name:"Waterproofing and Sealing",start:"2026-11-24",duration:4,level:1,summary:false,progress:0,pred:"27"},
+{id:29,name:"Roof Inspection",start:"2026-11-28",duration:1,level:1,summary:false,progress:0,pred:"28"},
+{id:30,name:"ARCHITECTURAL WORKS",start:"2026-11-29",duration:35,level:0,summary:true,progress:0},
+{id:31,name:"Lock Block Wall Installation",start:"2026-11-29",duration:13,level:1,summary:false,progress:0,pred:"22"},
+{id:32,name:"Exposed Lock Block Finish",start:"2026-12-08",duration:9,level:1,summary:false,progress:0,pred:"31"},
+{id:33,name:"Standardized Window Installation",start:"2026-12-12",duration:10,level:1,summary:false,progress:0,pred:"32"},
+{id:34,name:"Standard Door Installation",start:"2026-12-16",duration:10,level:1,summary:false,progress:0,pred:"33"},
+{id:35,name:"Optimized Floor Tile Installation",start:"2026-12-18",duration:11,level:1,summary:false,progress:0,pred:"34"},
+{id:36,name:"Economical Ceiling Installation",start:"2026-12-21",duration:9,level:1,summary:false,progress:0,pred:"34"},
+{id:37,name:"Painting Works",start:"2026-12-26",duration:6,level:1,summary:false,progress:0,pred:"35,36"},
+{id:38,name:"Final Architectural Finishes",start:"2026-12-30",duration:4,level:1,summary:false,progress:0,pred:"37"},
+{id:39,name:"MEPF WORKS",start:"2027-01-03",duration:15,level:0,summary:true,progress:0},
+{id:40,name:"Electrical Installation",start:"2027-01-03",duration:7,level:1,summary:false,progress:0,pred:"38"},
+{id:41,name:"Plumbing Installation",start:"2027-01-03",duration:8,level:1,summary:false,progress:0,pred:"38"},
+{id:42,name:"Sanitary Installation",start:"2027-01-07",duration:7,level:1,summary:false,progress:0,pred:"41"},
+{id:43,name:"Electrical Fixtures",start:"2027-01-10",duration:6,level:1,summary:false,progress:0,pred:"40"},
+{id:44,name:"Plumbing and Sanitary Fixtures",start:"2027-01-11",duration:5,level:1,summary:false,progress:0,pred:"41,42"},
+{id:45,name:"MEPF Testing",start:"2027-01-15",duration:3,level:1,summary:false,progress:0,pred:"43,44"},
+{id:46,name:"TESTING AND PROJECT TURNOVER",start:"2027-01-18",duration:9,level:0,summary:true,progress:0},
+{id:47,name:"Final Architectural Inspection",start:"2027-01-18",duration:3,level:1,summary:false,progress:0,pred:"38"},
+{id:48,name:"MEPF Testing and Commissioning",start:"2027-01-18",duration:5,level:1,summary:false,progress:0,pred:"45"},
+{id:49,name:"Punch List Preparation",start:"2027-01-21",duration:3,level:1,summary:false,progress:0,pred:"47,48"},
+{id:50,name:"Rectification Works",start:"2027-01-23",duration:3,level:1,summary:false,progress:0,pred:"49"},
+{id:51,name:"Final Cleaning",start:"2027-01-25",duration:2,level:1,summary:false,progress:0,pred:"50"}
 ];
-let selected=new Set([2]); let nextId=11;
+let selected=new Set([2]); let nextId=52;
 
 function d(s){return new Date(s+"T00:00:00")}
 function iso(x){return x.toISOString().slice(0,10)}
 function fmt(x){return x.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}
 function finish(t){let x=d(t.start);x.setDate(x.getDate()+t.duration-1);return x}
-function allDates(){let min=new Date("2026-08-01"), max=new Date("2026-10-31");return {min,max}}
+function allDates(){return {min:new Date("2026-08-01"),max:new Date("2027-02-05")}}
 function render(){
   renderGrid(); renderTimeline(); updateStatus();
 }
@@ -98,7 +160,7 @@ function renderGrid(){
    <div class="cell"><input type="number" min="1" value="${t.duration}" onchange="edit(${t.id},'duration',+this.value)"></div>
    <div class="cell"><input type="date" value="${t.start}" onchange="edit(${t.id},'start',this.value)"></div>
    <div class="cell"><input type="date" value="${iso(finish(t))}" onchange="changeFinish(${t.id},this.value)"></div>
-   <div class="cell"><input value="${t.pred||""}" onchange="edit(${t.id},'pred',this.value)" placeholder="—"></div>`;
+   <div class="cell"><input value="${t.pred||""}" onchange="edit(${t.id},'pred',this.value)" placeholder="—"></div><div class="cell center">${t.summary?"—":(t.ES??"—")}</div><div class="cell center">${t.summary?"—":(t.EF??"—")}</div><div class="cell center">${t.summary?"—":(t.LS??"—")}</div><div class="cell center">${t.summary?"—":(t.LF??"—")}</div><div class="cell center">${t.summary?"—":(t.float??"—")}</div><div class="cell center">${t.summary?"—":(t.critical?"YES":"NO")}</div>`;
    r.style.background=selected.has(t.id)?"#eaf2ff":"";g.appendChild(r);
  });
 }
@@ -145,7 +207,7 @@ function calculateCriticalPath(){
  order.forEach(t=>{let ss=succ.get(t.id), LF=ss.length?Math.min(...ss.map(x=>x.LS)):projectFinish; t.LF=LF;t.LS=LF-t.duration;t.float=t.LS-t.ES;t.critical=t.float===0;});
  const projectStart=new Date(Math.min(...active.map(t=>d(t.start))));
  active.forEach(t=>{let x=new Date(projectStart);x.setDate(x.getDate()+t.ES);t.start=iso(x)});
- tasks.filter(t=>t.summary).forEach(t=>{let children=active.filter(x=>x.level>t.level); if(children.length){t.critical=false;}});
+ tasks.filter(t=>t.summary).forEach(t=>{let idx=tasks.indexOf(t),next=tasks.slice(idx+1).find(x=>x.summary&&x.level<=t.level),end=next?tasks.indexOf(next):tasks.length,kids=tasks.slice(idx+1,end).filter(x=>!x.summary);if(kids.length){let a=Math.min(...kids.map(x=>d(x.start))),b=Math.max(...kids.map(x=>finish(x)));t.start=iso(new Date(a));t.duration=Math.round((b-a)/DAY)+1;}t.critical=false;});
  render();
 }
 function autoSchedule(){for(let pass=0;pass<tasks.length;pass++)tasks.forEach(t=>{if(t.pred){let p=tasks.find(x=>x.id===+String(t.pred).split(",")[0]);if(p){let s=new Date(finish(p));s.setDate(s.getDate()+1);if(d(t.start)<s)t.start=iso(s)}}})}
@@ -163,15 +225,33 @@ function exportPDF(){
   win.document.write(`<!doctype html><html><head><title>${esc(title)}</title><style>
   @page{size:A4 landscape;margin:12mm}body{font-family:Arial,sans-serif;color:#172033}h1{font-size:20px;margin:0 0 4px}p{font-size:11px;color:#667085;margin:0 0 14px}
   table{width:100%;border-collapse:collapse;font-size:9px}th{background:#eef2f7;text-align:left}th,td{border:1px solid #d9dee7;padding:5px} .bar{height:9px;background:#3b82f6;border-radius:3px}.critical{background:#dc2626}.summary{font-weight:700;background:#f8fafc}
-  .footer{margin-top:10px;font-size:9px;color:#667085}</style></head><body>
+  .footer{margin-top:10px;font-size:9px;color:#667085}</style>
+<style>
+.login-screen{position:fixed;inset:0;background:linear-gradient(135deg,#f5f7fb,#e8eef9);display:flex;align-items:center;justify-content:center;z-index:99999;padding:20px}.login-card{width:min(390px,100%);background:#fff;border:1px solid #dfe3ea;border-radius:14px;padding:32px;box-shadow:0 18px 50px rgba(23,32,51,.14);text-align:center}.login-logo{font-size:28px;font-weight:800;margin-bottom:6px}.login-logo span{color:#2563eb}.login-sub{font-size:13px;color:#687386;margin-bottom:24px}.login-card label{display:block;text-align:left;font-size:12px;font-weight:700;color:#475467;margin:14px 0 6px}.login-card input{width:100%;height:42px;border:1px solid #dfe3ea;border-radius:7px;padding:0 12px;font-size:14px}.login-card input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}.login-card button{width:100%;margin-top:20px;height:42px;border:0;border-radius:7px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}.login-error{min-height:18px;margin-top:12px;font-size:12px;color:#dc2626}.login-screen.hidden{display:none}body.locked{overflow:hidden}.private-badge{font-size:10px;color:#687386;margin-top:18px}
+</style>
+</head><body>
   <h1>${esc(title)}</h1><p>Project Schedule — Generated ${new Date().toLocaleString()}</p>
   <table><thead><tr><th>#</th><th>Task Name</th><th>Duration (days)</th><th>Start</th><th>Finish</th><th>Predecessor</th><th>Progress</th></tr></thead><tbody>${rows}</tbody></table>
   <div class="footer">Generated by Project Planner</div>
-  <script>window.onload=()=>{window.print();setTimeout(()=>window.close(),500)}<\/script></body></html>`);
+  <script>window.onload=()=>{window.print();setTimeout(()=>window.close(),500)}<\/script>
+<script>
+const LOGIN_NAME="bossingcmpm";
+const LOGIN_PASSWORD="2026bossing";
+function loginProject(e){e.preventDefault();const n=document.getElementById("loginName").value.trim();const p=document.getElementById("loginPassword").value;if(n===LOGIN_NAME&&p===LOGIN_PASSWORD){document.getElementById("loginScreen").classList.add("hidden");document.body.classList.remove("locked");document.getElementById("loginError").textContent="";return false}document.getElementById("loginError").textContent="Incorrect name or password.";document.getElementById("loginPassword").value="";document.getElementById("loginPassword").focus();return false}
+document.addEventListener("DOMContentLoaded",()=>document.body.classList.add("locked"));
+</script>
+</body></html>`);
   win.document.close();
 }
 function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll('"',"&quot;")}
 calculateCriticalPath();goToday();
+</script>
+
+<script>
+const LOGIN_NAME="bossingcmpm";
+const LOGIN_PASSWORD="2026bossing";
+function loginProject(e){e.preventDefault();const n=document.getElementById("loginName").value.trim();const p=document.getElementById("loginPassword").value;if(n===LOGIN_NAME&&p===LOGIN_PASSWORD){document.getElementById("loginScreen").classList.add("hidden");document.body.classList.remove("locked");document.getElementById("loginError").textContent="";return false}document.getElementById("loginError").textContent="Incorrect name or password.";document.getElementById("loginPassword").value="";document.getElementById("loginPassword").focus();return false}
+document.addEventListener("DOMContentLoaded",()=>document.body.classList.add("locked"));
 </script>
 </body>
 </html>
