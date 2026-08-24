@@ -14,7 +14,8 @@
 .toolbar{height:52px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 14px;gap:7px}
 .sep{height:28px;border-left:1px solid var(--line);margin:0 5px}.toolbar select,.toolbar input{height:32px;border:1px solid var(--line);border-radius:5px;padding:0 8px;background:#fff}
 .layout{height:calc(100vh - 110px);display:flex;overflow:hidden}
-.left{width:1000px;min-width:1000px;background:#fff;border-right:2px solid #cfd5df;display:flex;flex-direction:column}
+.left{width:1000px;min-width:1000px;background:#fff;border-right:2px solid #cfd5df;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#grid{flex:1;overflow-y:auto;overflow-x:hidden;min-height:0}
 .grid-head,.grid-row{display:grid;grid-template-columns:38px 30px 1fr 58px 95px 95px 80px 58px 58px 58px 58px 70px 58px;align-items:center}
 .grid-head{height:42px;background:#f8fafc;border-bottom:1px solid var(--line);font-size:11px;font-weight:700;color:#667085;text-transform:uppercase}
 .grid-row{height:38px;border-bottom:1px solid #edf0f4;font-size:12px}
@@ -140,15 +141,17 @@ let tasks=[
 {id:51,name:"Final Cleaning",start:"2027-01-25",duration:2,level:1,summary:false,progress:0,pred:"50"}
 ];
 const DEFAULT_TASKS=JSON.parse(JSON.stringify(tasks));
-try{const saved=JSON.parse(localStorage.getItem("projectPlanner")||"null");if(Array.isArray(saved)&&saved.length>0)tasks=saved;}catch(e){}
+// Use a new storage key so incorrect schedules from older versions cannot override the PPT schedule.
+const STORAGE_KEY="bossingProjectPlannerPPT_v2";
+try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");if(Array.isArray(saved)&&saved.length>0)tasks=saved;}catch(e){}
 let selected=new Set([tasks.find(t=>!t.summary)?.id||tasks[0]?.id].filter(Boolean)); let nextId=Math.max(0,...tasks.map(t=>t.id||0))+1;
 
-function persist(){try{localStorage.setItem("projectPlanner",JSON.stringify(tasks));}catch(e){}}
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(tasks));}catch(e){}}
 function d(s){return new Date(s+"T00:00:00")}
 function iso(x){return x.toISOString().slice(0,10)}
 function fmt(x){return x.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}
 function finish(t){let x=d(t.start);x.setDate(x.getDate()+t.duration-1);return x}
-function allDates(){return {min:new Date("2026-08-01"),max:new Date("2027-02-05")}}
+function allDates(){return {min:new Date("2026-08-01T00:00:00"),max:new Date("2027-01-27T00:00:00")}}
 function render(){
   renderGrid(); renderTimeline(); updateStatus(); persist();
 }
@@ -195,28 +198,44 @@ function calculateCriticalPath(){
  const byId=new Map(active.map(t=>[String(t.id),t]));
  const preds=t=>String(t.pred||"").split(",").map(x=>x.trim()).filter(Boolean).map(id=>byId.get(id)).filter(Boolean);
  const memo=new Map(), visiting=new Set();
+
+ // Forward pass. ES/EF are shown as project-day numbers, starting at Day 1.
  function forward(t){
    if(memo.has(t.id))return memo.get(t.id);
    if(visiting.has(t.id))throw new Error("Circular dependency");
-   visiting.add(t.id); let ps=preds(t), es=ps.length?Math.max(...ps.map(p=>forward(p).EF)):0, EF=es+t.duration;
-   visiting.delete(t.id); const v={ES:es,EF}; memo.set(t.id,v); return v;
+   visiting.add(t.id);
+   const ps=preds(t);
+   const ES=ps.length?Math.max(...ps.map(p=>forward(p).EF))+1:1;
+   const EF=ES+t.duration-1;
+   visiting.delete(t.id);
+   const v={ES,EF}; memo.set(t.id,v); return v;
  }
  try{active.forEach(forward)}catch(e){alert("Cannot calculate CPM: circular predecessor links detected.");return}
  active.forEach(t=>Object.assign(t,memo.get(t.id)));
+
+ // Backward pass.
  const projectFinish=Math.max(...active.map(t=>t.EF));
- const succ=new Map(active.map(t=>[t.id,[]])); active.forEach(t=>preds(t).forEach(p=>succ.get(p.id).push(t)));
+ const succ=new Map(active.map(t=>[t.id,[]]));
+ active.forEach(t=>preds(t).forEach(p=>succ.get(p.id).push(t)));
  const order=[...active].sort((a,b)=>b.EF-a.EF);
- order.forEach(t=>{let ss=succ.get(t.id), LF=ss.length?Math.min(...ss.map(x=>x.LS)):projectFinish; t.LF=LF;t.LS=LF-t.duration;t.float=t.LS-t.ES;t.critical=t.float===0;});
- const projectStart=new Date(Math.min(...active.map(t=>d(t.start))));
- active.forEach(t=>{let x=new Date(projectStart);x.setDate(x.getDate()+t.ES);t.start=iso(x)});
- tasks.filter(t=>t.summary).forEach(t=>{let idx=tasks.indexOf(t),next=tasks.slice(idx+1).find(x=>x.summary&&x.level<=t.level),end=next?tasks.indexOf(next):tasks.length,kids=tasks.slice(idx+1,end).filter(x=>!x.summary);if(kids.length){let a=Math.min(...kids.map(x=>d(x.start))),b=Math.max(...kids.map(x=>finish(x)));t.start=iso(new Date(a));t.duration=Math.round((b-a)/DAY)+1;}t.critical=false;});
+ order.forEach(t=>{
+   const ss=succ.get(t.id);
+   const LF=ss.length?Math.min(...ss.map(x=>x.LS))-1:projectFinish;
+   const LS=LF-t.duration+1;
+   t.LF=LF;
+   t.LS=LS;
+   t.float=LS-t.ES;
+   t.critical=t.float===0;
+ });
+
+ // IMPORTANT: Do not overwrite Start/Finish. The Gantt remains exactly based on the PPT planned schedule.
+ tasks.filter(t=>t.summary).forEach(t=>t.critical=false);
  render();
-}
-function autoSchedule(){for(let pass=0;pass<tasks.length;pass++)tasks.forEach(t=>{if(t.pred){let p=tasks.find(x=>x.id===+String(t.pred).split(",")[0]);if(p){let s=new Date(finish(p));s.setDate(s.getDate()+1);if(d(t.start)<s)t.start=iso(s)}}})}
+}function autoSchedule(){for(let pass=0;pass<tasks.length;pass++)tasks.forEach(t=>{if(t.pred){let p=tasks.find(x=>x.id===+String(t.pred).split(",")[0]);if(p){let s=new Date(finish(p));s.setDate(s.getDate()+1);if(d(t.start)<s)t.start=iso(s)}}})}
 function updateStatus(){let active=tasks.filter(t=>!t.summary),total=active.reduce((a,t)=>a+t.duration,0),done=active.reduce((a,t)=>a+t.duration*(t.progress||0)/100,0);document.getElementById("taskCount").textContent=tasks.length+" tasks";document.getElementById("complete").textContent=Math.round(done/total*100||0)+"% complete";let starts=tasks.map(t=>d(t.start)),ends=tasks.map(finish);document.getElementById("duration").textContent=`Project duration: ${Math.round((Math.max(...ends)-Math.min(...starts))/DAY)+1} days`}
 function goToday(){document.getElementById("scrollPane").scrollLeft=Math.max(0,Math.round((new Date()-new Date("2026-08-01"))/DAY)*+document.getElementById("zoom").value-180)}
 function newProject(){if(confirm("Reset this planner to the original BOSSING CPM schedule? Your current saved changes will be replaced.")){tasks=JSON.parse(JSON.stringify(DEFAULT_TASKS));selected=new Set([tasks.find(t=>!t.summary)?.id||tasks[0]?.id].filter(Boolean));nextId=Math.max(...tasks.map(t=>t.id))+1;calculateCriticalPath();}}
-function saveProject(){localStorage.setItem("projectPlanner",JSON.stringify(tasks));alert("Schedule saved in this browser.")}
+function saveProject(){localStorage.setItem(STORAGE_KEY,JSON.stringify(tasks));alert("Schedule saved in this browser.")}
 function exportCSV(){let csv="ID,Task Name,Duration,Start,Finish,Predecessor,Progress\\n"+tasks.map(t=>[t.id,`"${t.name.replaceAll('"','""')}"`,t.duration,t.start,iso(finish(t)),t.pred||"",t.progress||0].join(",")).join("\\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="project-schedule.csv";a.click()}
 
 function exportPDF(){
@@ -253,6 +272,12 @@ function loginProject(e){
   return false;
 }
 document.body.classList.add("locked");
+
+const gridScroller=document.getElementById("grid");
+const rightScroller=document.getElementById("scrollPane");
+let syncingScroll=false;
+gridScroller.addEventListener("scroll",()=>{if(syncingScroll)return;syncingScroll=true;rightScroller.scrollTop=gridScroller.scrollTop;syncingScroll=false;});
+rightScroller.addEventListener("scroll",()=>{if(syncingScroll)return;syncingScroll=true;gridScroller.scrollTop=rightScroller.scrollTop;syncingScroll=false;});
 
 function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll('"',"&quot;")}
 calculateCriticalPath();goToday();
