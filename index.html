@@ -14,22 +14,34 @@
 .toolbar{height:52px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 14px;gap:7px}
 .sep{height:28px;border-left:1px solid var(--line);margin:0 5px}.toolbar select,.toolbar input{height:32px;border:1px solid var(--line);border-radius:5px;padding:0 8px;background:#fff}
 .layout{height:calc(100vh - 110px);display:flex;overflow:hidden}
-.left{width:1000px;min-width:1000px;background:#fff;border-right:2px solid #cfd5df;display:flex;flex-direction:column;min-height:0;overflow:hidden}
-#grid{flex:1;overflow-y:auto;overflow-x:hidden;min-height:0}
-.grid-head,.grid-row{display:grid;grid-template-columns:38px 30px 1fr 58px 95px 95px 80px 58px 58px 58px 58px 70px 58px;align-items:center}
-.grid-head{height:42px;background:#f8fafc;border-bottom:1px solid var(--line);font-size:11px;font-weight:700;color:#667085;text-transform:uppercase}
+.left{width:1180px;min-width:1180px;background:#fff;border-right:2px solid #cfd5df;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#grid{flex:1;overflow-y:auto;overflow-x:auto;min-height:0}
+.grid-head,.grid-row{display:grid;grid-template-columns:36px 26px 270px 64px 102px 102px 190px 52px 52px 52px 52px 76px 68px;min-width:1142px;align-items:center}
+.grid-head{height:42px;background:#f8fafc;border-bottom:1px solid var(--line);font-size:11px;font-weight:700;color:#667085;text-transform:uppercase;white-space:normal;overflow:visible;line-height:12px}
 .grid-row{height:38px;border-bottom:1px solid #edf0f4;font-size:12px}
-.grid-row:hover{background:#f8fbff}.cell{padding:0 7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.center{text-align:center}.task-name{font-weight:500}
+.grid-row:hover{background:#f8fbff}.grid-row .float-cell{font-variant-numeric:tabular-nums}.grid-row .critical-cell{font-weight:600}.cell{padding:0 6px;overflow:visible;white-space:nowrap;text-overflow:clip}.grid-row .cell:nth-child(7){overflow:visible}.grid-row .cell:nth-child(7) input{min-width:166px}.center{text-align:center}.task-name{font-weight:500}
 .summary .task-name{font-weight:700}.indent{padding-left:24px}.toggle{cursor:pointer;color:#667085;font-weight:700}
 .grid-row input,.grid-row select{width:100%;height:28px;border:1px solid transparent;background:transparent;padding:3px;font:inherit;color:inherit}.grid-row input:focus,.grid-row select:focus{border-color:#93c5fd;background:#fff;outline:none}
-.right{flex:1;overflow:auto;background:#fff}.timeline{position:relative;min-width:1400px}.dates{height:42px;display:flex;border-bottom:1px solid var(--line);position:sticky;top:0;background:#f8fafc;z-index:5}.date{width:52px;min-width:52px;border-right:1px solid #e8ebef;text-align:center;font-size:10px;padding-top:6px;color:#667085}.date strong{display:block;color:#344054;font-size:11px}
+.right{flex:1;min-width:420px;overflow-x:scroll;overflow-y:auto;background:#fff;scrollbar-gutter:stable}.timeline{position:relative;min-width:9360px;padding-bottom:2px}.dates{height:42px;display:flex;border-bottom:1px solid var(--line);position:sticky;top:0;background:#f8fafc;z-index:5}.date{width:52px;min-width:52px;border-right:1px solid #e8ebef;text-align:center;font-size:10px;padding-top:6px;color:#667085}.date strong{display:block;color:#344054;font-size:11px}
 .gantt-row{height:38px;border-bottom:1px solid #edf0f4;position:relative;background-image:repeating-linear-gradient(to right,transparent 0,transparent 51px,#eef1f5 52px)}
 .gantt-row.today{background-color:#fbfdff}
 .bar{position:absolute;height:22px;top:8px;border-radius:4px;background:#3b82f6;box-shadow:inset 0 -1px rgba(0,0,0,.08);cursor:pointer}.bar.summary{background:#475569;height:18px;top:10px;border-radius:3px}.bar.milestone{width:16px!important;height:16px;transform:rotate(45deg);top:11px;background:#7c3aed;border-radius:2px}.bar.critical{background:var(--critical)}.bar .progress{height:100%;background:rgba(0,0,0,.18);border-radius:4px 0 0 4px}.bar-label{position:absolute;left:100%;margin-left:6px;top:2px;white-space:nowrap;font-size:11px;color:#475467}
 .link{position:absolute;height:1px;background:#94a3b8;transform-origin:left center;z-index:2}.link:after{content:"";position:absolute;right:-4px;top:-3px;border-left:5px solid #94a3b8;border-top:3px solid transparent;border-bottom:3px solid transparent}
 .status{height:28px;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;padding:0 16px;font-size:11px;color:var(--muted);gap:18px}.pill{padding:3px 7px;border-radius:10px;background:#eef2ff;color:#3730a3}
 .empty{padding:40px;text-align:center;color:var(--muted)}
-</style>
+.right::-webkit-scrollbar{height:13px;width:13px}.right::-webkit-scrollbar-thumb{background:#a8b0bb;border-radius:8px}.right::-webkit-scrollbar-track{background:#eef1f5}
+
+
+.scurve-view{height:calc(100vh - 110px);overflow:auto;background:#f4f6f9;padding:14px 18px 28px}
+.scurve-shell{max-width:1900px;margin:0 auto}
+.scurve-hero{background:linear-gradient(135deg,#0b1d3a,#132d56);color:#fff;border-radius:10px 10px 0 0;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.scurve-hero h2{margin:0;font-size:19px;letter-spacing:.2px}.scurve-hero p{margin:4px 0 0;color:#cbd5e1;font-size:11px}.scurve-hero-meta{display:flex;gap:24px;align-items:center;white-space:nowrap}.scurve-hero-meta div{display:flex;flex-direction:column;gap:2px}.scurve-hero-meta span{font-size:9px;color:#94a3b8;text-transform:uppercase;font-weight:700}.scurve-hero-meta strong{font-size:13px;color:#fff}
+.scurve-tabs{background:#0b1d3a;display:flex;border-top:1px solid rgba(255,255,255,.1);border-radius:0 0 10px 10px;margin-bottom:12px}.scurve-tab{padding:9px 18px;color:#dbeafe;font-size:11px;font-weight:700;border-right:1px solid rgba(255,255,255,.08);cursor:pointer}.scurve-tab.active{background:#d7a600;color:#fff}.scurve-card{background:#fff;border:1px solid #d7dde7;border-radius:9px;padding:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(23,32,51,.05)}
+.schedule-map-card{padding:0;overflow:hidden}.schedule-map-titlebar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;background:#0b1d3a;color:#fff}.schedule-map-titlebar strong{font-size:12px}.schedule-map-titlebar span{font-size:10px;color:#cbd5e1;flex:1}.schedule-map-titlebar .btn{font-size:10px;padding:6px 9px}
+.schedule-map{position:relative;overflow:auto;border:0;background:#fff;max-height:calc(100vh - 260px);min-height:560px}.schedule-map-inner{position:relative;min-width:1840px;min-height:900px;background:#fff}.schedule-scurve-bg{position:absolute;left:0;top:0;width:1840px;height:900px;z-index:0;pointer-events:none}.schedule-map-grid{position:absolute;left:0;top:0;z-index:1;display:grid;grid-template-rows:44px repeat(200,38px);min-width:1840px;pointer-events:none}.schedule-map-day-row{height:44px;display:flex;background:rgba(248,250,252,.95);border-bottom:1px solid #dfe3ea;position:sticky;top:0;z-index:3}.schedule-map-day{width:10px;min-width:10px;height:44px;border-right:1px solid #eef1f5;position:relative;cursor:pointer;pointer-events:auto}.schedule-map-day:hover{background:rgba(37,99,235,.08)}.schedule-map-day strong{position:absolute;top:6px;left:2px;font-size:8px;color:#667085;white-space:nowrap;transform:rotate(-45deg);transform-origin:left top}.schedule-map-row{height:38px;border-bottom:1px solid rgba(226,232,240,.72);background:rgba(255,255,255,.14)}.schedule-map-row.summary-row{background:rgba(248,250,252,.3)}.schedule-map-bars{position:absolute;left:0;top:0;z-index:2;min-width:1840px}.schedule-map-bar{position:absolute;height:22px;top:8px;border-radius:4px;background:rgba(17,59,120,.9);cursor:pointer;box-shadow:inset 0 -1px rgba(0,0,0,.08)}.schedule-map-bar.summary{height:18px;top:10px;background:rgba(55,65,81,.86)}.schedule-map-bar.critical{background:rgba(220,38,38,.92)}.schedule-map-bar.milestone{width:15px!important;height:15px;top:11px;transform:rotate(45deg);background:rgba(124,58,237,.92);border-radius:2px}.schedule-map-label{position:absolute;left:100%;margin-left:6px;top:2px;white-space:nowrap;font-size:10px;color:#334155;pointer-events:none}.schedule-map-section{position:absolute;left:0;right:0;height:38px;z-index:1;pointer-events:none}.map-legend{display:flex;gap:18px;align-items:center;padding:9px 13px;font-size:10px;color:#667085;border-top:1px solid #e5e7eb}.legend-dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}.legend-dot.normal{background:#123b78}.legend-dot.critical{background:#dc2626}.legend-line{display:inline-block;width:22px;border-top:2px solid rgba(37,99,235,.55);margin-right:5px;vertical-align:3px}.scurve-scale-note{margin-left:auto;color:#475467;font-weight:600}
+.critical-map-card{overflow:hidden}.critical-map-title{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:10px;font-size:12px}.critical-map-title span{color:#687386}.critical-list{margin-top:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:7px}.critical-item{border:1px solid #e4e7ec;border-radius:6px;padding:8px 10px;background:#fff;cursor:pointer;font-size:11px}.critical-item:hover{background:#f8fbff;border-color:#93c5fd}.critical-item strong{display:block;font-size:12px;color:#172033}.critical-item span{color:#687386}.scurve-empty{padding:25px;text-align:center;color:#687386}
+.scurve-footer-note{font-size:10px;color:#667085;padding:2px 4px}.map-pdf-btn{margin-left:auto}.critical-map-title{display:flex;align-items:center;gap:12px}.critical-map-title span{flex:1}
+.map-pdf-btn{margin-left:auto}.critical-map-title{display:flex;align-items:center;gap:12px}.critical-map-title span{flex:1}</style>
 
 <style>
 .login-screen{position:fixed;inset:0;background:linear-gradient(135deg,#f5f7fb,#e8eef9);display:flex;align-items:center;justify-content:center;z-index:99999;padding:20px}.login-card{width:min(390px,100%);background:#fff;border:1px solid #dfe3ea;border-radius:14px;padding:32px;box-shadow:0 18px 50px rgba(23,32,51,.14);text-align:center}.login-logo{font-size:28px;font-weight:800;margin-bottom:6px}.login-logo span{color:#2563eb}.login-sub{font-size:13px;color:#687386;margin-bottom:24px}.login-card label{display:block;text-align:left;font-size:12px;font-weight:700;color:#475467;margin:14px 0 6px}.login-card input{width:100%;height:42px;border:1px solid #dfe3ea;border-radius:7px;padding:0 12px;font-size:14px}.login-card input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}.login-card button{width:100%;margin-top:20px;height:42px;border:0;border-radius:7px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}.login-error{min-height:18px;margin-top:12px;font-size:12px;color:#dc2626}.login-screen.hidden{display:none}body.locked{overflow:hidden}.private-badge{font-size:10px;color:#687386;margin-top:18px}
@@ -66,15 +78,15 @@
   <button class="btn" onclick="deleteTask()">Delete</button>
   <div class="sep"></div>
   <button class="btn" onclick="linkTasks()">Link</button>
-  <button class="btn" onclick="unlinkTasks()">Unlink</button><button class="btn primary" onclick="calculateCriticalPath()">Calculate Critical Path</button>
+  <button class="btn" onclick="unlinkTasks()">Unlink</button><button class="btn primary" onclick="calculateCriticalPath(true)">Calculate Critical Path</button>
   <div class="sep"></div>
   <label style="font-size:12px;color:#667085">Zoom</label>
   <select id="zoom" onchange="render()"><option value="52">Day</option><option value="26">Week</option><option value="13">2 Weeks</option></select>
-  <button class="btn" onclick="goToday()">Today</button>
+  <button class="btn" onclick="goToday()">Today</button><button class="btn" id="homeBtn" onclick="openHome()" style="display:none">Home</button><button class="btn" id="sCurveBtn" onclick="openSCurve()">S-Curve</button>
 </div>
 <div class="layout">
   <section class="left">
-    <div class="grid-head"><div class="cell">#</div><div></div><div class="cell">Task Name</div><div class="cell">Duration</div><div class="cell">Start</div><div class="cell">Finish</div><div class="cell">Predecessor</div><div class="cell">ES</div><div class="cell">EF</div><div class="cell">LS</div><div class="cell">LF</div><div class="cell">Total Float</div><div class="cell">Critical?</div></div>
+    <div class="grid-head"><div class="cell">#</div><div></div><div class="cell">Task Name</div><div class="cell">Duration</div><div class="cell">Start</div><div class="cell">Finish</div><div class="cell">Predecessor / Rel.</div><div class="cell">ES</div><div class="cell">EF</div><div class="cell">LS</div><div class="cell">LF</div><div class="cell">Total Float</div><div class="cell">Critical?</div></div>
     <div id="grid"></div>
   </section>
   <section class="right" id="scrollPane">
@@ -84,67 +96,108 @@
     </div>
   </section>
 </div>
-<div class="status"><span id="taskCount">0 tasks</span><span id="duration">Project duration: —</span><span class="pill" id="complete">0% complete</span></div>
+<section id="sCurveView" class="scurve-view" style="display:none">
+  <div class="scurve-shell">
+    <div class="scurve-hero">
+      <div><h2>2-STOREY APARTMENT BUILDING</h2><p>CONSTRUCTION SCHEDULING MAP &amp; PLANNED S-CURVE — 180-DAY PLAN</p></div>
+      <div class="scurve-hero-meta"><div><span>Project Duration</span><strong>180 Days</strong></div><div><span>Start Date</span><strong>Aug 1, 2026</strong></div><div><span>Target Completion</span><strong>Jan 27, 2027</strong></div></div>
+    </div>
+    <div class="scurve-tabs"><div class="scurve-tab active">S-Curve &amp; Construction Map</div></div>
+    <div class="scurve-card schedule-map-card">
+      <div class="schedule-map-titlebar"><strong>CONSTRUCTION SCHEDULING MAP WITH PLANNED S-CURVE (180-DAY PLAN)</strong><span id="scurveMeta">All scheduled work • planned cumulative progress</span><button class="btn primary" onclick="exportConstructionMapPDF()">Export Construction Map PDF</button></div>
+      <div id="scheduleMap" class="schedule-map">
+        <div class="schedule-map-inner" id="scheduleMapInner">
+          <canvas id="scheduleSCurveBg" class="schedule-scurve-bg"></canvas>
+          <div id="scheduleMapGrid" class="schedule-map-grid"></div>
+          <div id="scheduleMapBars" class="schedule-map-bars"></div>
+        </div>
+      </div>
+      <div class="map-legend"><span><i class="legend-dot normal"></i> Scheduled work</span><span><i class="legend-dot critical"></i> Critical activity</span><span><i class="legend-line"></i> Planned S-Curve (cumulative %)</span><span class="scurve-scale-note">One-to-one timeline: Day 1 → Day 180</span></div>
+    </div>
+    <div class="scurve-card critical-map-card">
+      <div class="critical-map-title"><strong>Critical Path — Day Mapping</strong><span>Click an activity to jump to its exact area on the main Gantt.</span></div>
+      <div id="criticalPathList" class="critical-list"></div>
+    </div>
+    <div class="scurve-footer-note">Planned S-Curve is schedule-derived cumulative planned physical progress. It includes all active work packages through MEPF, final works, turnover, and the Day-180 contract completion anchor.</div>
+  </div>
+</section>
+<div class="status"><span id="taskCount">0 tasks</span><span id="duration">Project duration: —</span><span id="criticalSummary">Critical Path: —</span><span class="pill" id="complete">0% complete</span></div>
 
 <script>
 const DAY=86400000;
 let tasks=[
 {id:1,name:"SITE PREPARATION",start:"2026-08-01",duration:20,level:0,summary:true,progress:0},
 {id:2,name:"Site Clearing",start:"2026-08-01",duration:5,level:1,summary:false,progress:0},
-{id:3,name:"Site Surveying and Layout",start:"2026-08-03",duration:6,level:1,summary:false,progress:0},
-{id:4,name:"Mobilization",start:"2026-08-01",duration:10,level:1,summary:false,progress:0},
+{id:3,name:"Site Surveying and Layout",start:"2026-08-03",duration:6,level:1,summary:false,progress:0,pred:"2SS+2"},
+{id:4,name:"Mobilization",start:"2026-08-01",duration:10,level:1,summary:false,progress:0,pred:"2SS"},
 {id:5,name:"Site Access and Delivery Planning",start:"2026-08-08",duration:8,level:1,summary:false,progress:0,pred:"2,3,4"},
-{id:6,name:"JIT Material Planning",start:"2026-08-12",duration:9,level:1,summary:false,progress:0,pred:"5"},
+{id:6,name:"JIT Material Planning",start:"2026-08-12",duration:9,level:1,summary:false,progress:0,pred:"5SS+4"},
 {id:7,name:"Safety Implementation",start:"2026-08-01",duration:20,level:1,summary:false,progress:0},
+
 {id:8,name:"FOUNDATION WORKS",start:"2026-08-21",duration:30,level:0,summary:true,progress:0},
-{id:9,name:"Excavation",start:"2026-08-21",duration:10,level:1,summary:false,progress:0,pred:"2,3,4,5,6"},
-{id:10,name:"Subgrade Preparation",start:"2026-08-27",duration:8,level:1,summary:false,progress:0,pred:"9"},
-{id:11,name:"Reinforcement Installation",start:"2026-08-31",duration:10,level:1,summary:false,progress:0,pred:"10"},
-{id:12,name:"Formwork Installation",start:"2026-09-04",duration:9,level:1,summary:false,progress:0,pred:"11"},
-{id:13,name:"Concrete Curing",start:"2026-09-13",duration:6,level:1,summary:false,progress:0,pred:"12"},
-{id:14,name:"Backfilling and Compaction",start:"2026-09-16",duration:4,level:1,summary:false,progress:0,pred:"13"},
-{id:15,name:"STRUCTURAL WORKS",start:"2026-09-20",duration:50,level:0,summary:true,progress:0},
-{id:16,name:"Column Reinforcement",start:"2026-09-20",duration:15,level:1,summary:false,progress:0,pred:"14"},
-{id:17,name:"Column Formwork and Concrete",start:"2026-09-30",duration:15,level:1,summary:false,progress:0,pred:"16"},
-{id:18,name:"Beam Reinforcement",start:"2026-10-07",duration:15,level:1,summary:false,progress:0,pred:"17"},
-{id:19,name:"Beam Formwork and Concrete",start:"2026-10-15",duration:15,level:1,summary:false,progress:0,pred:"18"},
-{id:20,name:"Precast Slab Delivery",start:"2026-10-23",duration:11,level:1,summary:false,progress:0,pred:"6,19"},
-{id:21,name:"Joint and Connection Works",start:"2026-11-02",duration:6,level:1,summary:false,progress:0,pred:"20"},
-{id:22,name:"Structural Inspection",start:"2026-11-06",duration:3,level:1,summary:false,progress:0,pred:"21"},
-{id:23,name:"ROOFING WORKS",start:"2026-11-09",duration:20,level:0,summary:true,progress:0},
-{id:24,name:"Roof Framing Preparation",start:"2026-11-09",duration:4,level:1,summary:false,progress:0,pred:"22"},
-{id:25,name:"Optimized Steel Roof Framing",start:"2026-11-11",duration:10,level:1,summary:false,progress:0,pred:"24"},
-{id:26,name:"Roof Sheet Installation",start:"2026-11-17",duration:8,level:1,summary:false,progress:0,pred:"25"},
-{id:27,name:"Flashing and Roof Accessories",start:"2026-11-21",duration:6,level:1,summary:false,progress:0,pred:"26"},
-{id:28,name:"Waterproofing and Sealing",start:"2026-11-24",duration:4,level:1,summary:false,progress:0,pred:"27"},
-{id:29,name:"Roof Inspection",start:"2026-11-28",duration:1,level:1,summary:false,progress:0,pred:"28"},
-{id:30,name:"ARCHITECTURAL WORKS",start:"2026-11-29",duration:35,level:0,summary:true,progress:0},
-{id:31,name:"Lock Block Wall Installation",start:"2026-11-29",duration:13,level:1,summary:false,progress:0,pred:"22"},
-{id:32,name:"Exposed Lock Block Finish",start:"2026-12-08",duration:9,level:1,summary:false,progress:0,pred:"31"},
-{id:33,name:"Standardized Window Installation",start:"2026-12-12",duration:10,level:1,summary:false,progress:0,pred:"32"},
-{id:34,name:"Standard Door Installation",start:"2026-12-16",duration:10,level:1,summary:false,progress:0,pred:"33"},
-{id:35,name:"Optimized Floor Tile Installation",start:"2026-12-18",duration:11,level:1,summary:false,progress:0,pred:"34"},
-{id:36,name:"Economical Ceiling Installation",start:"2026-12-21",duration:9,level:1,summary:false,progress:0,pred:"34"},
-{id:37,name:"Painting Works",start:"2026-12-26",duration:6,level:1,summary:false,progress:0,pred:"35,36"},
-{id:38,name:"Final Architectural Finishes",start:"2026-12-30",duration:4,level:1,summary:false,progress:0,pred:"37"},
-{id:39,name:"MEPF WORKS",start:"2027-01-03",duration:15,level:0,summary:true,progress:0},
-{id:40,name:"Electrical Installation",start:"2027-01-03",duration:7,level:1,summary:false,progress:0,pred:"38"},
-{id:41,name:"Plumbing Installation",start:"2027-01-03",duration:8,level:1,summary:false,progress:0,pred:"38"},
-{id:42,name:"Sanitary Installation",start:"2027-01-07",duration:7,level:1,summary:false,progress:0,pred:"41"},
-{id:43,name:"Electrical Fixtures",start:"2027-01-10",duration:6,level:1,summary:false,progress:0,pred:"40"},
-{id:44,name:"Plumbing and Sanitary Fixtures",start:"2027-01-11",duration:5,level:1,summary:false,progress:0,pred:"41,42"},
-{id:45,name:"MEPF Testing",start:"2027-01-15",duration:3,level:1,summary:false,progress:0,pred:"43,44"},
-{id:46,name:"TESTING AND PROJECT TURNOVER",start:"2027-01-18",duration:9,level:0,summary:true,progress:0},
-{id:47,name:"Final Architectural Inspection",start:"2027-01-18",duration:3,level:1,summary:false,progress:0,pred:"38"},
-{id:48,name:"MEPF Testing and Commissioning",start:"2027-01-18",duration:5,level:1,summary:false,progress:0,pred:"45"},
-{id:49,name:"Punch List Preparation",start:"2027-01-21",duration:3,level:1,summary:false,progress:0,pred:"47,48"},
-{id:50,name:"Rectification Works",start:"2027-01-23",duration:3,level:1,summary:false,progress:0,pred:"49"},
-{id:51,name:"Final Cleaning",start:"2027-01-25",duration:2,level:1,summary:false,progress:0,pred:"50"}
+{id:9,name:"Excavation",start:"2026-08-21",duration:14,level:1,summary:false,progress:0},
+{id:10,name:"Subgrade Preparation",start:"2026-08-27",duration:10,level:1,summary:false,progress:0,pred:"9SS+6"},
+{id:11,name:"Foundation Reinforcement",start:"2026-08-31",duration:17,level:1,summary:false,progress:0,pred:"10SS+4"},
+{id:12,name:"Foundation Formwork",start:"2026-09-04",duration:14,level:1,summary:false,progress:0,pred:"11SS+4"},
+{id:13,name:"Foundation Concrete Curing",start:"2026-09-13",duration:6,level:1,summary:false,progress:0,pred:"12FS"},
+{id:14,name:"Backfilling and Compaction",start:"2026-09-16",duration:4,level:1,summary:false,progress:0,pred:"13FS"},
+
+{id:15,name:"STRUCTURAL WORKS",start:"2026-09-20",duration:75,level:0,summary:true,progress:0},
+{id:16,name:"Ground-Floor Column Reinforcement",start:"2026-09-20",duration:11,level:1,summary:false,progress:0,pred:"14FS"},
+{id:17,name:"Ground-Floor Column Formwork and Concrete",start:"2026-09-27",duration:7,level:1,summary:false,progress:0,pred:"16FS"},
+{id:18,name:"Ground-Floor Column Curing and Protection",start:"2026-10-04",duration:14,level:1,summary:false,progress:0,pred:"17FS"},
+{id:19,name:"Beam Reinforcement",start:"2026-10-05",duration:22,level:1,summary:false,progress:0,pred:"17SS+8"},
+{id:20,name:"Beam Formwork and Concrete",start:"2026-10-13",duration:21,level:1,summary:false,progress:0,pred:"19SS+8"},
+{id:21,name:"Beam Concrete Curing and Protection",start:"2026-10-28",duration:7,level:1,summary:false,progress:0,pred:"20FS"},
+{id:22,name:"Precast Slab Delivery",start:"2026-10-24",duration:4,level:1,summary:false,progress:0,pred:"6FS,20SS+11"},
+{id:23,name:"Precast Slab Installation / Erection",start:"2026-10-28",duration:12,level:1,summary:false,progress:0,pred:"20FS,22FS"},
+{id:24,name:"Joint and Connection Works",start:"2026-11-04",duration:6,level:1,summary:false,progress:0,pred:"23FS"},
+{id:25,name:"Second-Floor Column Reinforcement",start:"2026-11-05",duration:8,level:1,summary:false,progress:0,pred:"23FS"},
+{id:26,name:"Second-Floor Column Formwork and Concrete",start:"2026-11-13",duration:7,level:1,summary:false,progress:0,pred:"25FS"},
+{id:27,name:"Second-Floor Column Curing and Protection",start:"2026-11-20",duration:14,level:1,summary:false,progress:0,pred:"26FS"},
+{id:28,name:"Structural Inspection",start:"2026-12-04",duration:3,level:1,summary:false,progress:0,pred:"24FS,27FS"},
+{id:29,name:"ROOFING WORKS",start:"2026-12-07",duration:20,level:0,summary:true,progress:0},
+{id:30,name:"Roof Framing Preparation",start:"2026-11-11",duration:4,level:1,summary:false,progress:0,pred:"28FS"},
+{id:31,name:"Steel Roof Framing",start:"2026-11-13",duration:10,level:1,summary:false,progress:0,pred:"30SS+2"},
+{id:32,name:"Roof Sheet Installation",start:"2026-11-19",duration:8,level:1,summary:false,progress:0,pred:"31SS+6"},
+{id:33,name:"Flashing and Roof Accessories",start:"2026-11-23",duration:6,level:1,summary:false,progress:0,pred:"32SS+4"},
+{id:34,name:"Waterproofing and Sealing",start:"2026-11-26",duration:4,level:1,summary:false,progress:0,pred:"33SS+3"},
+{id:35,name:"Roof Inspection",start:"2026-11-30",duration:1,level:1,summary:false,progress:0,pred:"34FS"},
+
+{id:36,name:"ARCHITECTURAL WORKS",start:"2026-11-05",duration:48,level:0,summary:true,progress:0},
+{id:37,name:"Ground-Floor Lock Block Wall Installation",start:"2026-11-05",duration:18,level:1,summary:false,progress:0,pred:"23FS+1"},
+{id:38,name:"Ground-Floor Exposed Lock Block Finish",start:"2026-11-18",duration:8,level:1,summary:false,progress:0,pred:"37FS"},
+{id:39,name:"Ground-Floor Standardized Window Installation",start:"2026-11-26",duration:8,level:1,summary:false,progress:0,pred:"38FS"},
+{id:40,name:"Ground-Floor Standard Door Installation",start:"2026-11-26",duration:8,level:1,summary:false,progress:0,pred:"38FS"},
+{id:41,name:"Ground-Floor Optimized Floor Tile Installation",start:"2026-12-01",duration:10,level:1,summary:false,progress:0,pred:"38FS+4"},
+{id:42,name:"Ground-Floor Economical Ceiling Installation",start:"2026-12-03",duration:11,level:1,summary:false,progress:0,pred:"46FS,47FS,48FS"},
+{id:43,name:"Ground-Floor Painting Works",start:"2026-12-12",duration:8,level:1,summary:false,progress:0,pred:"38FS,42FS"},
+{id:44,name:"Ground-Floor Final Architectural Finishes",start:"2026-12-18",duration:4,level:1,summary:false,progress:0,pred:"39FS,40FS,41FS,43FS"},
+
+{id:45,name:"MEPF WORKS",start:"2026-11-06",duration:56,level:0,summary:true,progress:0},
+{id:46,name:"Ground-Floor Electrical Rough-in",start:"2026-11-18",duration:13,level:1,summary:false,progress:0,pred:"37SS+13"},
+{id:47,name:"Ground-Floor Plumbing Rough-in",start:"2026-11-18",duration:13,level:1,summary:false,progress:0,pred:"37SS+13"},
+{id:48,name:"Ground-Floor Sanitary Rough-in",start:"2026-11-20",duration:8,level:1,summary:false,progress:0,pred:"37SS+15"},
+{id:49,name:"Electrical Installation and Wiring",start:"2026-12-18",duration:7,level:1,summary:false,progress:0,pred:"42FS,43FS"},
+{id:50,name:"Plumbing Installation",start:"2026-12-18",duration:8,level:1,summary:false,progress:0,pred:"42FS,43FS"},
+{id:51,name:"Sanitary Installation",start:"2026-12-22",duration:7,level:1,summary:false,progress:0,pred:"50SS+4"},
+{id:52,name:"Electrical Fixtures",start:"2026-12-25",duration:6,level:1,summary:false,progress:0,pred:"49SS+7"},
+{id:53,name:"Plumbing and Sanitary Fixtures",start:"2026-12-26",duration:5,level:1,summary:false,progress:0,pred:"50SS+8,51SS+4"},
+{id:54,name:"MEPF Testing",start:"2026-12-31",duration:3,level:1,summary:false,progress:0,pred:"52FS,53FS"},
+
+{id:55,name:"TESTING AND PROJECT TURNOVER",start:"2027-01-03",duration:25,level:0,summary:true,progress:0},
+{id:56,name:"Final Architectural Inspection",start:"2027-01-03",duration:3,level:1,summary:false,progress:0,pred:"44FS"},
+{id:57,name:"MEPF Testing and Commissioning",start:"2027-01-03",duration:5,level:1,summary:false,progress:0,pred:"54FS"},
+{id:58,name:"Punch List Preparation",start:"2027-01-08",duration:3,level:1,summary:false,progress:0,pred:"56FS,57FS"},
+{id:59,name:"Rectification Works",start:"2027-01-11",duration:5,level:1,summary:false,progress:0,pred:"58FS"},
+{id:60,name:"Final Cleaning",start:"2027-01-14",duration:2,level:1,summary:false,progress:0,pred:"59FS"},
+{id:61,name:"Final Project Turnover",start:"2027-01-16",duration:1,level:1,summary:false,progress:0,pred:"60FS"},
+{id:62,name:"180-Day Contract Milestone",start:"2027-01-27",duration:1,level:1,summary:false,progress:0,pred:"61FF",milestone:true}
 ];
 const DEFAULT_TASKS=JSON.parse(JSON.stringify(tasks));
 // Use a new storage key so incorrect schedules from older versions cannot override the PPT schedule.
-const STORAGE_KEY="bossingProjectPlannerPPT_v2";
-try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");if(Array.isArray(saved)&&saved.length>0)tasks=saved;}catch(e){}
+const STORAGE_KEY="project_planner_2storey_14day_parallel_groundfloor_v2";
+try{localStorage.removeItem(STORAGE_KEY);}catch(e){}
 let selected=new Set([tasks.find(t=>!t.summary)?.id||tasks[0]?.id].filter(Boolean)); let nextId=Math.max(0,...tasks.map(t=>t.id||0))+1;
 
 function persist(){
@@ -168,19 +221,36 @@ function fmt(x){return x.toLocaleDateString("en-US",{month:"short",day:"numeric"
 function finish(t){let x=d(t.start);x.setDate(x.getDate()+t.duration-1);return x}
 function allDates(){return {min:new Date("2026-08-01T00:00:00"),max:new Date("2027-01-27T00:00:00")}}
 function render(){
-  renderGrid(); renderTimeline(); updateStatus(); persist();
+  updateSummaryDates();
+  renderGrid(); renderTimeline(); updateStatus(); renderSCurve(); persist();
+}
+function updateSummaryDates(){
+  const childrenBySummary=new Map();
+  let current=null;
+  for(const t of tasks){
+    if(t.summary){current=t;childrenBySummary.set(t.id,[]);}
+    else if(current)childrenBySummary.get(current.id).push(t);
+  }
+  for(const [id,children] of childrenBySummary){
+    if(!children.length)continue;
+    const starts=children.map(x=>d(x.start));
+    const ends=children.map(x=>finish(x));
+    const a=new Date(Math.min(...starts)),b=new Date(Math.max(...ends));
+    tasks.find(x=>x.id===id).start=iso(a);
+    tasks.find(x=>x.id===id).duration=Math.floor((b-a)/DAY)+1;
+  }
 }
 function renderGrid(){
  const g=document.getElementById("grid");g.innerHTML="";
  tasks.forEach((t,i)=>{
-   const r=document.createElement("div");r.className="grid-row"+(t.summary?" summary":"");r.onclick=e=>{if(!e.target.matches("input,select")) selectTask(t.id,e.ctrlKey||e.metaKey)};
+   const r=document.createElement("div");r.className="grid-row";r.dataset.taskId=t.id+(t.summary?" summary":"");r.onclick=e=>{if(!e.target.matches("input,select")) selectTask(t.id,e.ctrlKey||e.metaKey)};
    const chk=selected.has(t.id)?"✓":"";
    r.innerHTML=`<div class="cell center">${i+1}</div><div class="cell center toggle">${t.summary?"▾":""}</div>
-   <div class="cell"><input class="task-name" value="${esc(t.name)}" onchange="edit(${t.id},'name',this.value)" style="padding-left:${t.level*16+3}px"></div>
+   <div class="cell" title="${esc(t.name)}"><input class="task-name" value="${esc(t.name)}" onchange="edit(${t.id},'name',this.value)" style="padding-left:${t.level*16+3}px"></div>
    <div class="cell"><input type="number" min="1" value="${t.duration}" onchange="edit(${t.id},'duration',+this.value)"></div>
    <div class="cell"><input type="date" value="${t.start}" onchange="edit(${t.id},'start',this.value)"></div>
    <div class="cell"><input type="date" value="${iso(finish(t))}" onchange="changeFinish(${t.id},this.value)"></div>
-   <div class="cell"><input value="${t.pred||""}" onchange="edit(${t.id},'pred',this.value)" placeholder="—"></div><div class="cell center">${t.summary?"—":(t.ES??"—")}</div><div class="cell center">${t.summary?"—":(t.EF??"—")}</div><div class="cell center">${t.summary?"—":(t.LS??"—")}</div><div class="cell center">${t.summary?"—":(t.LF??"—")}</div><div class="cell center">${t.summary?"—":(t.float??"—")}</div><div class="cell center">${t.summary?"—":(t.critical?"YES":"NO")}</div>`;
+   <div class="cell" title="${esc(t.pred||"—")}"><input value="${t.pred||""}" onchange="edit(${t.id},'pred',this.value)" placeholder="—"></div><div class="cell center">${t.summary?"—":(t.ES??"—")}</div><div class="cell center">${t.summary?"—":(t.EF??"—")}</div><div class="cell center">${t.summary?"—":(t.LS??"—")}</div><div class="cell center">${t.summary?"—":(t.LF??"—")}</div><div class="cell center float-cell">${t.summary?"—":(Number.isFinite(t.float)?t.float:"—")}</div><div class="cell center critical-cell">${t.summary?"—":(t.critical?"YES":"NO")}</div>`;
    r.style.background=selected.has(t.id)?"#eaf2ff":"";g.appendChild(r);
  });
 }
@@ -189,7 +259,7 @@ function renderTimeline(){
  dates.innerHTML="";gantt.innerHTML=""; document.getElementById("timeline").style.minWidth=((Math.round((max-min)/DAY)+1)*z)+"px";
  for(let x=new Date(min);x<=max;x.setDate(x.getDate()+1)){let el=document.createElement("div");el.className="date";el.style.width=z+"px";el.style.minWidth=z+"px";el.innerHTML=`${x.getDate()}<strong>${x.getDate()==1?x.toLocaleDateString("en-US",{month:"short"}):""}</strong>`;dates.appendChild(el)}
  tasks.forEach(t=>{
-   let row=document.createElement("div");row.className="gantt-row";
+   let row=document.createElement("div");row.className="gantt-row";row.dataset.taskId=t.id;
    let start=Math.round((d(t.start)-min)/DAY)*z, width=Math.max(t.duration*z-4,16);
    let bar=document.createElement("div");bar.className="bar "+(t.summary?"summary":"")+(t.critical?" critical":"")+(t.duration===0?" milestone":"");bar.style.left=start+"px";bar.style.width=width+"px";bar.title=`${t.name} • ${t.duration}d`;
    if(t.duration>0)bar.innerHTML=`<div class="progress" style="width:${t.progress||0}%"></div>${t.duration*z>90?`<span class="bar-label">${esc(t.name)}</span>`:""}`;
@@ -197,12 +267,17 @@ function renderTimeline(){
  });
 }
 function selectTask(id,multi){if(!multi)selected.clear();selected.add(id);renderGrid();renderTimeline()}
+function clampToProject(t){
+  const min=new Date("2026-08-01T00:00:00"),max=new Date("2027-01-27T00:00:00");
+  let st=d(t.start);if(st<min)st=min;if(st>max)st=max;t.start=iso(st);
+  t.duration=Math.max(1,Math.min(Number(t.duration)||1,Math.floor((max-st)/DAY)+1));
+}
 function edit(id,k,v){
   const t=tasks.find(x=>x.id===id);
   if(!t)return;
   t[k]=v;
-  if(k==="duration")t.duration=Math.max(1,Number(v)||1);
-  if(k==="start")autoSchedule();
+  if(k==="duration"){t.duration=Math.max(1,Number(v)||1);clampToProject(t);}
+  if(k==="start"){clampToProject(t);autoSchedule();}
   // Recalculate CPM after any task edit, but keep the PPT planned Start/Finish dates.
   calculateCriticalPath();
   // calculateCriticalPath() calls render(), and render() calls persist().
@@ -211,64 +286,271 @@ function edit(id,k,v){
 }
 function changeFinish(id,v){
   const t=tasks.find(x=>x.id===id);if(!t)return;
-  t.duration=Math.max(1,Math.round((d(v)-d(t.start))/DAY)+1);
+  t.duration=Math.max(1,Math.round((d(v)-d(t.start))/DAY)+1);clampToProject(t);
   calculateCriticalPath();
   persist();
 }
 function addTask(){let pred=[...selected][0]||"";let start=pred?iso(new Date(finish(tasks.find(t=>t.id===pred))).getTime()+DAY):"2026-08-01";let t={id:nextId++,name:"New Task",start,duration:5,level:1,progress:0,pred:String(pred)};tasks.push(t);selectTask(t.id);render()}
-function addMilestone(){let t={id:nextId++,name:"Milestone",start:"2026-10-01",duration:1,level:0,milestone:true,progress:0};tasks.push(t);selectTask(t.id);render()}
+function addMilestone(){let t={id:nextId++,name:"Milestone",start:"2026-10-01",duration:1,level:0,milestone:true,progress:0,pred:""};tasks.push(t);selectTask(t.id);render()}
 function deleteTask(){if(!selected.size)return;tasks=tasks.filter(t=>!selected.has(t.id));selected.clear();render()}
 function indentTask(){tasks.filter(t=>selected.has(t.id)).forEach(t=>t.level=Math.min(3,t.level+1));render()}
 function outdentTask(){tasks.filter(t=>selected.has(t.id)).forEach(t=>t.level=Math.max(0,t.level-1));render()}
 function linkTasks(){let a=[...selected];if(a.length<2){alert("Select two tasks using Ctrl/Cmd-click, then choose Link.");return}tasks.find(t=>t.id===a[1]).pred=String(a[0]);autoSchedule();render()}
 function unlinkTasks(){tasks.filter(t=>selected.has(t.id)).forEach(t=>t.pred="");calculateCriticalPath()}
 
-function calculateCriticalPath(){
- const active=tasks.filter(t=>!t.summary);
- if(!active.length)return;
- const byId=new Map(active.map(t=>[String(t.id),t]));
- const preds=t=>String(t.pred||"").split(",").map(x=>x.trim()).filter(Boolean).map(id=>byId.get(id)).filter(Boolean);
- const memo=new Map(), visiting=new Set();
+function parsePredSpec(spec){
+  spec=String(spec||"").trim();
+  const m=spec.match(/^(\d+)\s*(FS|SS|FF|SF)?\s*(?:([+-])\s*(\d+))?$/i);
+  if(!m)return null;
+  return {id:Number(m[1]),type:(m[2]||"FS").toUpperCase(),lag:(m[3]==="-"?-1:1)*Number(m[4]||0)};
+}
+function predecessorSpecs(t){
+  return String(t.pred||"").split(",").map(x=>x.trim()).filter(Boolean).map(parsePredSpec).filter(Boolean);
+}
+function calculateCriticalPath(showPath=false){
+  const active=tasks.filter(t=>!t.summary);
+  if(!active.length)return;
+  const byId=new Map(active.map(t=>[t.id,t]));
+  const specs=t=>predecessorSpecs(t).filter(r=>byId.has(r.id));
 
- // Forward pass. ES/EF are shown as project-day numbers, starting at Day 1.
- function forward(t){
-   if(memo.has(t.id))return memo.get(t.id);
-   if(visiting.has(t.id))throw new Error("Circular dependency");
-   visiting.add(t.id);
-   const ps=preds(t);
-   const ES=ps.length?Math.max(...ps.map(p=>forward(p).EF))+1:1;
-   const EF=ES+t.duration-1;
-   visiting.delete(t.id);
-   const v={ES,EF}; memo.set(t.id,v); return v;
- }
- try{active.forEach(forward)}catch(e){alert("Cannot calculate CPM: circular predecessor links detected.");return}
- active.forEach(t=>Object.assign(t,memo.get(t.id)));
+  // Forward pass. Dependencies are evaluated as calendar-day offsets.
+  const indeg=new Map(active.map(t=>[t.id,0]));
+  const succ=new Map(active.map(t=>[t.id,[]]));
+  active.forEach(t=>specs(t).forEach(r=>{indeg.set(t.id,indeg.get(t.id)+1);succ.get(r.id).push({task:t,rel:r})}));
+  const queue=active.filter(t=>indeg.get(t.id)===0);
+  const order=[];
+  while(queue.length){
+    const t=queue.shift(); order.push(t);
+    for(const x of succ.get(t.id)||[]){
+      indeg.set(x.task.id,indeg.get(x.task.id)-1);
+      if(indeg.get(x.task.id)===0)queue.push(x.task);
+    }
+  }
+  if(order.length!==active.length){const stuck=active.filter(t=>indeg.get(t.id)>0).map(t=>`${t.id} ${t.name}`).join("\n");alert("Critical Path error: circular dependency detected.\n\nCheck these dependent tasks:\n"+stuck);return;}
 
- // Backward pass.
- const projectFinish=Math.max(...active.map(t=>t.EF));
- const succ=new Map(active.map(t=>[t.id,[]]));
- active.forEach(t=>preds(t).forEach(p=>succ.get(p.id).push(t)));
- const order=[...active].sort((a,b)=>b.EF-a.EF);
- order.forEach(t=>{
-   const ss=succ.get(t.id);
-   const LF=ss.length?Math.min(...ss.map(x=>x.LS))-1:projectFinish;
-   const LS=LF-t.duration+1;
-   t.LF=LF;
-   t.LS=LS;
-   t.float=LS-t.ES;
-   t.critical=t.float===0;
- });
+  const es=new Map();
+  for(const t of order){
+    let ES=1;
+    for(const r of specs(t)){
+      const p=byId.get(r.id); const pES=es.get(p.id); const pEF=pES+p.duration-1;
+      let candidate;
+      if(r.type==="SS")candidate=pES+r.lag;
+      else if(r.type==="FF")candidate=pEF+r.lag-t.duration+1;
+      else if(r.type==="SF")candidate=pES+r.lag-t.duration+1;
+      else candidate=pEF+r.lag+1;
+      ES=Math.max(ES,candidate);
+    }
+    es.set(t.id,ES); t.ES=ES; t.EF=ES+t.duration-1;
+  }
+  const projectFinish=Math.max(...active.map(t=>t.EF));
 
- // IMPORTANT: Do not overwrite Start/Finish. The Gantt remains exactly based on the PPT planned schedule.
- tasks.filter(t=>t.summary).forEach(t=>t.critical=false);
- render();
-}function autoSchedule(){for(let pass=0;pass<tasks.length;pass++)tasks.forEach(t=>{if(t.pred){let p=tasks.find(x=>x.id===+String(t.pred).split(",")[0]);if(p){let s=new Date(finish(p));s.setDate(s.getDate()+1);if(d(t.start)<s)t.start=iso(s)}}})}
-function updateStatus(){let active=tasks.filter(t=>!t.summary),total=active.reduce((a,t)=>a+t.duration,0),done=active.reduce((a,t)=>a+t.duration*(t.progress||0)/100,0);document.getElementById("taskCount").textContent=tasks.length+" tasks";document.getElementById("complete").textContent=Math.round(done/total*100||0)+"% complete";let starts=tasks.map(t=>d(t.start)),ends=tasks.map(finish);document.getElementById("duration").textContent=`Project duration: ${Math.round((Math.max(...ends)-Math.min(...starts))/DAY)+1} days`}
+  // Backward pass in reverse topological order.
+  const latest=new Map();
+  for(let i=order.length-1;i>=0;i--){
+    const t=order[i]; let LF=projectFinish;
+    for(const x of succ.get(t.id)||[]){
+      const sv=latest.get(x.task.id); if(!sv)continue;
+      let bound;
+      if(x.rel.type==="SS")bound=sv.LS-x.rel.lag+t.duration-1;
+      else if(x.rel.type==="FF")bound=sv.LF-x.rel.lag;
+      else if(x.rel.type==="SF")bound=sv.LF-x.rel.lag+t.duration-1;
+      else bound=sv.LS-x.rel.lag-1;
+      LF=Math.min(LF,bound);
+    }
+    const LS=LF-t.duration+1;
+    latest.set(t.id,{LS,LF}); t.LS=LS; t.LF=LF; t.float=LS-t.ES; t.critical=(t.float===0);
+  }
+  tasks.filter(t=>t.summary).forEach(t=>t.critical=false);
+
+  active.forEach(t=>{
+    for(const [key,n] of [["ESDate",t.ES],["EFDate",t.EF],["LSDate",t.LS],["LFDate",t.LF]]){
+      const x=new Date("2026-08-01T00:00:00");x.setDate(x.getDate()+n-1);t[key]=iso(x);
+    }
+    // Keep the visible Gantt start dates synchronized with the CPM forward pass.
+    t.start=t.ESDate;
+  });
+
+  // Never allow the calculated project to exceed the contractual 180-day window.
+  if(projectFinish>180){
+    document.getElementById("criticalSummary").textContent="Critical Path: exceeds 180-day limit";
+  }else{
+    const cp=active.filter(t=>t.critical).sort((a,b)=>a.ES-b.ES);
+    document.getElementById("criticalSummary").textContent="Critical Path: "+(cp.length?cp.map(t=>t.name).join(" → "):"—");
+  }
+  renderGrid(); renderTimeline(); updateStatus(); renderSCurve(); persist();
+
+  if(showPath){
+    const cp=active.filter(t=>t.critical).sort((a,b)=>a.ES-b.ES);
+    const finishDate=new Date("2026-08-01T00:00:00");finishDate.setDate(finishDate.getDate()+projectFinish-1);
+    alert("CRITICAL PATH\n\n"+(cp.map(t=>t.name).join(" → ")||"No critical path found.")+"\n\nProject Finish: "+iso(finishDate)+"\nDuration: "+projectFinish+" calendar days\n180-day limit: January 27, 2027");
+  }
+}
+function autoSchedule(){
+  for(let pass=0;pass<tasks.length;pass++){
+    tasks.forEach(t=>{
+      const rs=predecessorSpecs(t);
+      for(const r of rs){
+        const p=tasks.find(x=>x.id===r.id);
+        if(!p)continue;
+        const pStart=d(p.start),pFinish=finish(p);
+        let s=new Date(d(t.start));
+        if(r.type==="SS"){s=new Date(pStart);s.setDate(s.getDate()+r.lag);}
+        else if(r.type==="FF"){s=new Date(pFinish);s.setDate(s.getDate()+r.lag-t.duration+1);}
+        else if(r.type==="SF"){s=new Date(pStart);s.setDate(s.getDate()+r.lag-t.duration+1);}
+        else{s=new Date(pFinish);s.setDate(s.getDate()+r.lag+1);}
+        if(d(t.start)<s)t.start=iso(s);
+      }
+    });
+  }
+}
+function updateStatus(){let active=tasks.filter(t=>!t.summary),total=active.reduce((a,t)=>a+t.duration,0),done=active.reduce((a,t)=>a+t.duration*(t.progress||0)/100,0);document.getElementById("taskCount").textContent=tasks.length+" tasks";document.getElementById("complete").textContent=Math.round(done/total*100||0)+"% complete";document.getElementById("duration").textContent=`Project window: Aug 1, 2026 → Jan 27, 2027 (180 days) • 2-storey apartment • Target: 180 days`;}
+function openSCurve(){
+  document.querySelector(".layout").style.display="none";
+  document.getElementById("sCurveView").style.display="block";
+  document.getElementById("sCurveBtn").style.display="none";
+  document.getElementById("homeBtn").style.display="inline-block";
+  renderSCurve();
+}
+function openHome(){
+  document.getElementById("sCurveView").style.display="none";
+  document.querySelector(".layout").style.display="flex";
+  document.getElementById("homeBtn").style.display="none";
+  document.getElementById("sCurveBtn").style.display="inline-block";
+}
+function jumpToTask(id){
+  const t=tasks.find(x=>x.id===id); if(!t)return;
+  openHome();
+  selected.clear(); selected.add(id);
+  renderGrid(); renderTimeline();
+  const min=allDates().min,z=+document.getElementById("zoom").value;
+  const day=Math.round((d(t.start)-min)/DAY);
+  const pane=document.getElementById("scrollPane");
+  pane.scrollLeft=Math.max(0,day*z-180);
+  const row=document.querySelector('#grid .grid-row[data-task-id="'+id+'"]');
+  if(row){const grid=document.getElementById("grid");grid.scrollTop=Math.max(0,row.offsetTop-grid.clientHeight/2);}
+}
+function renderSCurve(){
+  const map=document.getElementById("scheduleMap"), inner=document.getElementById("scheduleMapInner"), grid=document.getElementById("scheduleMapGrid"), bars=document.getElementById("scheduleMapBars"), canvas=document.getElementById("scheduleSCurveBg"), list=document.getElementById("criticalPathList");
+  if(!map||!inner||!grid||!bars||!canvas||!list)return;
+  const start=new Date("2026-08-01T00:00:00"), end=new Date("2027-01-27T00:00:00"), days=180, px=10;
+  const active=tasks.filter(t=>!t.summary&&t.duration>0);
+  const packageWeight={1:.05,8:.10,15:.30,29:.08,36:.22,45:.18,55:.07};
+  const groupOf={};let currentGroup=null;
+  tasks.forEach(t=>{if(t.summary)currentGroup=t.id;else groupOf[t.id]=currentGroup;});
+  const phaseTotals={};active.forEach(t=>{const g=groupOf[t.id];phaseTotals[g]=(phaseTotals[g]||0)+Math.max(1,t.duration)});
+  const daily=new Array(days).fill(0);
+  active.forEach(t=>{
+    const g=groupOf[t.id], pw=packageWeight[g]||0, phaseTotal=phaseTotals[g]||1;
+    const activityWeight=pw*(Math.max(1,t.duration)/phaseTotal);
+    const a=Math.max(0,Math.floor((d(t.start)-start)/DAY));
+    for(let i=0;i<t.duration;i++){const day=a+i;if(day>=0&&day<days)daily[day]+=activityWeight/Math.max(1,t.duration)}
+  });
+  // The contract milestone is the Day-180 completion anchor. Reserve a small planned closeout tail
+  // from the last physical activity to Day 180 so the cumulative planned curve ends exactly at 100%.
+  const lastPhysical=Math.max(0,...active.filter(t=>!t.milestone).map(t=>Math.min(days-1,Math.max(0,Math.floor((finish(t)-start)/DAY)))));
+  const tailStart=Math.min(days-1,lastPhysical+1), tailDays=Math.max(0,days-tailStart);
+  if(tailDays>0){const tailWeight=.015;for(let i=tailStart;i<days;i++)daily[i]+=tailWeight/tailDays;}
+  const weightSum=daily.reduce((a,v)=>a+v,0)||1;
+  let cum=0;const raw=daily.map(v=>{cum+=v;return Math.min(100,cum/weightSum*100)});
+  // Smooth the daily plan with a short moving average, then re-normalize to the Day-180 endpoint.
+  const smooth=raw.map((_,i)=>{let a=Math.max(0,i-3),b=Math.min(days-1,i+3),sum=0,n=0;for(let j=a;j<=b;j++){sum+=raw[j];n++}return sum/n});
+  const scale=smooth[days-1]||1;const pct=smooth.map(v=>Math.min(100,Math.max(0,v/scale*100)));pct[0]=Math.min(pct[0],raw[0]);pct[days-1]=100;
+
+  const totalRows=tasks.length, width=days*px, height=Math.max(620,44+totalRows*38+20);
+  inner.style.width=width+"px";inner.style.minHeight=height+"px";canvas.width=width*(window.devicePixelRatio||1);canvas.height=height*(window.devicePixelRatio||1);canvas.style.width=width+"px";canvas.style.height=height+"px";
+  const ratio=window.devicePixelRatio||1,ctx=canvas.getContext("2d");ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,height);
+  const top=105,bottom=Math.max(520,height-55),curveH=bottom-top;
+  const points=[];for(let i=0;i<days;i+=2)points.push({x:i*px+px/2,y:bottom-(pct[i]/100)*curveH,p:pct[i]});if(points[points.length-1].x!==(days-1)*px+px/2)points.push({x:(days-1)*px+px/2,y:bottom-curveH,p:100});
+  const path=()=>{ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);for(let i=0;i<points.length-1;i++){const p0=points[Math.max(0,i-1)],p1=points[i],p2=points[i+1],p3=points[Math.min(points.length-1,i+2)];const c1x=p1.x+(p2.x-p0.x)/6,c1y=p1.y+(p2.y-p0.y)/6,c2x=p2.x-(p3.x-p1.x)/6,c2y=p2.y-(p3.y-p1.y)/6;ctx.bezierCurveTo(c1x,c1y,c2x,c2y,p2.x,p2.y)}};
+  ctx.save();ctx.globalAlpha=.07;ctx.beginPath();ctx.moveTo(points[0].x,bottom);ctx.lineTo(points[0].x,points[0].y);for(let i=0;i<points.length-1;i++){const p0=points[Math.max(0,i-1)],p1=points[i],p2=points[i+1],p3=points[Math.min(points.length-1,i+2)];const c1x=p1.x+(p2.x-p0.x)/6,c1y=p1.y+(p2.y-p0.y)/6,c2x=p2.x-(p3.x-p1.x)/6,c2y=p2.y-(p3.y-p1.y)/6;ctx.bezierCurveTo(c1x,c1y,c2x,c2y,p2.x,p2.y)}ctx.lineTo(points[points.length-1].x,bottom);ctx.closePath();ctx.fillStyle="#2563eb";ctx.fill();ctx.restore();
+  ctx.save();ctx.globalAlpha=.48;ctx.strokeStyle="#2563eb";ctx.lineWidth=4;path();ctx.stroke();ctx.restore();
+  ctx.setLineDash([4,5]);ctx.strokeStyle="rgba(100,116,139,.16)";ctx.lineWidth=1;[25,50,75].forEach(v=>{const y=bottom-(v/100)*curveH;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(width,y);ctx.stroke()});ctx.setLineDash([]);
+  // Percentage labels at regular checkpoints make the planned curve readable without clutter.
+  ctx.font="600 12px Segoe UI,Arial";ctx.fillStyle="#173b78";ctx.textAlign="center";
+  [0,30,60,90,120,150,179].forEach(i=>{const x=i*px+px/2,y=bottom-(pct[i]/100)*curveH;ctx.fillText(Math.round(pct[i])+"%",x,Math.max(58,y-8))});
+  ctx.textAlign="left";ctx.font="700 11px Segoe UI,Arial";ctx.fillStyle="#64748b";ctx.fillText("PLANNED PROGRESS (%)",width-150,54);ctx.fillText("DAY 1",4,height-8);ctx.textAlign="right";ctx.fillText("DAY 180",width-4,height-8);ctx.textAlign="left";
+
+  grid.innerHTML="";const dayRow=document.createElement("div");dayRow.className="schedule-map-day-row";dayRow.style.width=width+"px";
+  for(let i=0;i<days;i++){const cell=document.createElement("div");cell.className="schedule-map-day";cell.title=`Day ${i+1} • ${fmt(new Date(start.getTime()+i*DAY))}`;if(i===0||i%10===0||i===179){const dt=new Date(start.getTime()+i*DAY);cell.innerHTML=`<strong>${i+1}<br>${dt.toLocaleDateString("en-US",{month:"short",day:"numeric"})}</strong>`}cell.onclick=()=>jumpToDateIndex(i);dayRow.appendChild(cell)}grid.appendChild(dayRow);
+  tasks.forEach(t=>{const row=document.createElement("div");row.className="schedule-map-row"+(t.summary?" summary-row":"");row.style.width=width+"px";grid.appendChild(row)});
+  bars.innerHTML="";tasks.forEach((t,row)=>{if(!t.duration||t.duration<=0)return;const bar=document.createElement("div");bar.className="schedule-map-bar"+(t.summary?" summary":"")+(t.critical?" critical":"")+(t.milestone?" milestone":"");const x=Math.max(0,Math.round((d(t.start)-start)/DAY))*px;const w=t.milestone?15:Math.max(10,Math.min((days*px)-x,t.duration*px-2));bar.style.left=x+"px";bar.style.top=(44+row*38+8)+"px";bar.style.width=w+"px";bar.title=`${t.name} • ${t.duration} day${t.duration===1?"":"s"} • ${fmt(d(t.start))} → ${fmt(finish(t))}`;if(!t.milestone)bar.innerHTML=`<span class="schedule-map-label">${esc(t.name)}</span>`;bar.onclick=()=>jumpToTask(t.id);bars.appendChild(bar)});
+  const cp=active.filter(t=>t.critical).sort((a,b)=>(a.ES||0)-(b.ES||0));document.getElementById("scurveMeta").textContent=`${active.length} activities • ${cp.length} critical • Planned cumulative progress • Day 180 = 100%`;
+  list.innerHTML=cp.length?cp.map(t=>`<div class="critical-item" onclick="jumpToTask(${t.id})"><strong>Day ${t.ES}–${t.EF} • ${esc(t.name)}</strong><span>${fmt(d(t.ESDate))} → ${fmt(d(t.EFDate))} • ${t.duration} day${t.duration===1?"":"s"} • Float ${t.float??t.totalFloat??0} day(s)</span></div>`).join(""):"<div class='scurve-empty'>Calculate Critical Path first to show the critical activities.</div>";
+}
+function jumpToDateIndex(i){const z=+document.getElementById("zoom").value;openHome();document.getElementById("scrollPane").scrollLeft=Math.max(0,i*z-220);}
+window.addEventListener("resize",()=>{if(document.getElementById("sCurveView").style.display!=="none")renderSCurve()});
 function goToday(){document.getElementById("scrollPane").scrollLeft=Math.max(0,Math.round((new Date()-new Date("2026-08-01"))/DAY)*+document.getElementById("zoom").value-180)}
 function newProject(){if(confirm("Reset this planner to the original BOSSING CPM schedule? Your current saved changes will be replaced.")){tasks=JSON.parse(JSON.stringify(DEFAULT_TASKS));selected=new Set([tasks.find(t=>!t.summary)?.id||tasks[0]?.id].filter(Boolean));nextId=Math.max(...tasks.map(t=>t.id))+1;calculateCriticalPath();}}
 function saveProject(){persist();alert("Schedule saved in this browser.")}
 function exportCSV(){let csv="ID,Task Name,Duration,Start,Finish,Predecessor,Progress\\n"+tasks.map(t=>[t.id,`"${t.name.replaceAll('"','""')}"`,t.duration,t.start,iso(finish(t)),t.pred||"",t.progress||0].join(",")).join("\\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="project-schedule.csv";a.click()}
 
+function exportConstructionMapPDF(){
+  renderSCurve();
+  const inner=document.getElementById("scheduleMapInner");
+  if(!inner){alert("Construction map is not available yet. Open the S-Curve tab first.");return}
+  const width=inner.scrollWidth||inner.offsetWidth;
+  const height=inner.scrollHeight||inner.offsetHeight;
+  const clone=inner.cloneNode(true);
+  const srcCanvas=inner.querySelector("#scheduleSCurveBg");
+  const clonedCanvas=clone.querySelector("#scheduleSCurveBg");
+  if(srcCanvas&&clonedCanvas){
+    const img=document.createElement("img");
+    img.src=srcCanvas.toDataURL("image/png");
+    img.className="print-scurve-image";
+    clonedCanvas.replaceWith(img);
+  }
+
+  const win=window.open("","_blank");
+  if(!win){alert("Please allow pop-ups for PDF export.");return}
+
+  win.document.write(`<!doctype html><html><head><title>Construction Scheduling Map + S-Curve</title><style>
+  @page{size:A3 landscape;margin:8mm}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#fff;font-family:Arial,Segoe UI,sans-serif;color:#172033}
+  body{width:100%;overflow:hidden}
+  .print-wrap{width:404mm;height:281mm;margin:0 auto;overflow:hidden}
+  .print-title{font-size:15px;font-weight:700;margin:0 0 1.5mm}
+  .print-sub{font-size:7.5px;color:#667085;margin:0 0 2.5mm}
+  .map-viewport{width:404mm;height:259mm;overflow:hidden;position:relative;border:1px solid #cbd5e1;background:#fff}
+  .map-scale{position:absolute;left:0;top:0;transform-origin:top left}
+  .schedule-map-inner{position:relative!important;width:${width}px!important;height:${height}px!important;min-height:${height}px!important;overflow:visible!important}
+  .schedule-scurve-bg,.print-scurve-image{position:absolute!important;inset:0!important;width:${width}px!important;height:${height}px!important;z-index:0!important}
+  .schedule-map-grid,.schedule-map-bars{position:absolute!important;inset:0!important;width:${width}px!important;height:${height}px!important;z-index:1!important}
+  .schedule-map-grid{pointer-events:none}
+  .schedule-map-row{height:22px!important;border-bottom:1px solid #e5e7eb}
+  .schedule-map-day-row{height:28px!important;display:flex;border-bottom:1px solid #cbd5e1;background:#f8fafc}
+  .schedule-map-day{width:10px!important;min-width:10px!important;height:28px!important;border-right:1px solid rgba(148,163,184,.15);font-size:6px!important;text-align:center}
+  .schedule-map-day strong{display:block;padding-top:3px;line-height:8px;white-space:nowrap}
+  .schedule-map-bar{position:absolute;height:14px!important;border-radius:3px;background:#3b82f6;color:#fff;overflow:visible;z-index:3}
+  .schedule-map-bar.critical{background:#dc2626}
+  .schedule-map-bar.summary{height:10px!important;background:#475569}
+  .schedule-map-label{position:absolute;left:calc(100% + 3px);top:1px;color:#334155;font-size:6.2px!important;line-height:9px;white-space:nowrap}
+  .schedule-map-bar.critical .schedule-map-label{color:#991b1b;font-weight:600}
+  .print-footer{font-size:6.5px;color:#667085;margin-top:1.5mm;display:flex;justify-content:space-between}
+  .print-footer span:last-child{font-weight:600}
+  @media print{.map-viewport{border:1px solid #cbd5e1}}
+  </style></head><body>
+  <div class="print-wrap">
+    <div class="print-title">Construction Scheduling Map + Planned S-Curve</div>
+    <div class="print-sub">2-Storey Apartment • 180-Day Contract Window • August 1, 2026 – January 27, 2027</div>
+    <div class="map-viewport"><div class="map-scale">${clone.outerHTML}</div></div>
+    <div class="print-footer"><span>Critical activities: red • Scheduled work: blue • Planned S-curve: low opacity</span><span>A3 Landscape • Fit to one page</span></div>
+  </div>
+  <script>
+    window.onload=()=>{
+      const wrap=document.querySelector('.map-scale');
+      const viewport=document.querySelector('.map-viewport');
+      const naturalW=${width}, naturalH=${height};
+      const availableW=viewport.clientWidth, availableH=viewport.clientHeight;
+      const scale=Math.min(availableW/naturalW,availableH/naturalH);
+      wrap.style.transform='scale('+scale+')';
+      wrap.style.width=naturalW+'px';
+      wrap.style.height=naturalH+'px';
+      setTimeout(()=>window.print(),500);
+    };
+  <\/script></body></html>`);
+  win.document.close();
+}
 function exportPDF(){
   const title=document.getElementById("projectName").textContent;
   const rows=tasks.map((t,i)=>`<tr><td>${i+1}</td><td style="padding-left:${t.level*18+6}px">${esc(t.name)}</td><td>${t.duration}</td><td>${t.start}</td><td>${iso(finish(t))}</td><td>${t.pred||"—"}</td><td>${t.progress||0}%</td></tr>`).join("");
@@ -311,7 +593,7 @@ gridScroller.addEventListener("scroll",()=>{if(syncingScroll)return;syncingScrol
 rightScroller.addEventListener("scroll",()=>{if(syncingScroll)return;syncingScroll=true;gridScroller.scrollTop=rightScroller.scrollTop;syncingScroll=false;});
 
 function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll('"',"&quot;")}
-calculateCriticalPath();goToday();
+calculateCriticalPath(false);goToday();
 </script>
 </body>
 </html>
