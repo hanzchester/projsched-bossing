@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project Planner — Gantt Schedule</title>
+<title>Project Planner — Gantt Schedule • 2F Architecture + MEPF</title>
 <style>
 :root{--blue:#2563eb;--blue2:#1d4ed8;--bg:#f5f7fb;--line:#dfe3ea;--text:#172033;--muted:#687386;--panel:#fff;--critical:#dc2626;--green:#16a34a}
 *{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:var(--text);background:var(--bg);overflow:hidden}
@@ -104,7 +104,7 @@
     </div>
     <div class="scurve-tabs"><div class="scurve-tab active">S-Curve &amp; Construction Map</div></div>
     <div class="scurve-card schedule-map-card">
-      <div class="schedule-map-titlebar"><strong>CONSTRUCTION SCHEDULING MAP WITH PLANNED S-CURVE (180-DAY PLAN)</strong><span id="scurveMeta">All scheduled work • planned cumulative progress</span><button class="btn primary" onclick="exportConstructionMapPDF()">Export Construction Map PDF</button></div>
+      <div class="schedule-map-titlebar"><strong>CONSTRUCTION SCHEDULING MAP WITH PLANNED S-CURVE (180-DAY PLAN)</strong><span id="scurveMeta">All scheduled work • planned cumulative progress • 2F MEPF included</span><button class="btn primary" onclick="exportConstructionMapPDF()">Export Construction Map PDF</button></div>
       <div id="scheduleMap" class="schedule-map">
         <div class="schedule-map-inner" id="scheduleMapInner">
           <canvas id="scheduleSCurveBg" class="schedule-scurve-bg"></canvas>
@@ -174,7 +174,16 @@ let tasks=[
 {id:43,name:"Ground-Floor Painting Works",start:"2026-12-12",duration:8,level:1,summary:false,progress:0,pred:"38FS,42FS"},
 {id:44,name:"Ground-Floor Final Architectural Finishes",start:"2026-12-18",duration:4,level:1,summary:false,progress:0,pred:"39FS,40FS,41FS,43FS"},
 
-{id:45,name:"MEPF WORKS",start:"2026-11-06",duration:56,level:0,summary:true,progress:0},
+{id:64,name:"Second-Floor Lock Block Wall Installation",start:"2026-11-26",duration:15,level:1,summary:false,progress:0,pred:"27FS"},
+{id:65,name:"Second-Floor Exposed Lock Block Finish",start:"2026-12-09",duration:7,level:1,summary:false,progress:0,pred:"64FS"},
+{id:66,name:"Second-Floor Standardized Window Installation",start:"2026-12-16",duration:7,level:1,summary:false,progress:0,pred:"65FS"},
+{id:67,name:"Second-Floor Standard Door Installation",start:"2026-12-16",duration:7,level:1,summary:false,progress:0,pred:"65FS"},
+{id:68,name:"Second-Floor Optimized Floor Tile Installation",start:"2026-12-18",duration:9,level:1,summary:false,progress:0,pred:"65FS+2"},
+{id:69,name:"Second-Floor Economical Ceiling Installation",start:"2026-12-21",duration:10,level:1,summary:false,progress:0,pred:"63FS,64FS,46FS,47FS,48FS"},
+{id:70,name:"Second-Floor Painting Works",start:"2026-12-31",duration:6,level:1,summary:false,progress:0,pred:"65FS,69FS"},
+{id:71,name:"Second-Floor Final Architectural Finishes",start:"2027-01-02",duration:1,level:1,summary:false,progress:0,pred:"66FS,67FS,68FS,70FS"},
+
+{id:45,name:"MEPF WORKS",start:"2026-11-06",duration:61,level:0,summary:true,progress:0},
 {id:46,name:"Ground-Floor Electrical Rough-in",start:"2026-11-18",duration:13,level:1,summary:false,progress:0,pred:"37SS+13"},
 {id:47,name:"Ground-Floor Plumbing Rough-in",start:"2026-11-18",duration:13,level:1,summary:false,progress:0,pred:"37SS+13"},
 {id:48,name:"Ground-Floor Sanitary Rough-in",start:"2026-11-20",duration:8,level:1,summary:false,progress:0,pred:"37SS+15"},
@@ -184,9 +193,10 @@ let tasks=[
 {id:52,name:"Electrical Fixtures",start:"2026-12-25",duration:6,level:1,summary:false,progress:0,pred:"49SS+7"},
 {id:53,name:"Plumbing and Sanitary Fixtures",start:"2026-12-26",duration:5,level:1,summary:false,progress:0,pred:"50SS+8,51SS+4"},
 {id:54,name:"MEPF Testing",start:"2026-12-31",duration:3,level:1,summary:false,progress:0,pred:"52FS,53FS"},
+{id:63,name:"Second-Floor Electrical Rough-in",start:"2026-11-18",duration:13,level:1,summary:false,progress:0,pred:"26SS+5"},
 
 {id:55,name:"TESTING AND PROJECT TURNOVER",start:"2027-01-03",duration:25,level:0,summary:true,progress:0},
-{id:56,name:"Final Architectural Inspection",start:"2027-01-03",duration:3,level:1,summary:false,progress:0,pred:"44FS"},
+{id:56,name:"Final Architectural Inspection",start:"2027-01-03",duration:3,level:1,summary:false,progress:0,pred:"44FS,71FS"},
 {id:57,name:"MEPF Testing and Commissioning",start:"2027-01-03",duration:5,level:1,summary:false,progress:0,pred:"54FS"},
 {id:58,name:"Punch List Preparation",start:"2027-01-08",duration:3,level:1,summary:false,progress:0,pred:"56FS,57FS"},
 {id:59,name:"Rectification Works",start:"2027-01-11",duration:5,level:1,summary:false,progress:0,pred:"58FS"},
@@ -196,7 +206,7 @@ let tasks=[
 ];
 const DEFAULT_TASKS=JSON.parse(JSON.stringify(tasks));
 // Use a new storage key so incorrect schedules from older versions cannot override the PPT schedule.
-const STORAGE_KEY="project_planner_2storey_14day_parallel_groundfloor_v2";
+const STORAGE_KEY="project_planner_2storey_14day_parallel_groundfloor_v3_2F_ARCH";
 try{localStorage.removeItem(STORAGE_KEY);}catch(e){}
 let selected=new Set([tasks.find(t=>!t.summary)?.id||tasks[0]?.id].filter(Boolean)); let nextId=Math.max(0,...tasks.map(t=>t.id||0))+1;
 
