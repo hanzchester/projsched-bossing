@@ -270,7 +270,7 @@ let tasks=[
 {id:59,name:"Rectification Works",start:"2027-01-11",duration:5,level:1,summary:false,progress:0,pred:"58FS"},
 {id:60,name:"Final Cleaning",start:"2027-01-14",duration:2,level:1,summary:false,progress:0,pred:"59FS"},
 {id:61,name:"Final Project Turnover",start:"2027-01-16",duration:1,level:1,summary:false,progress:0,pred:"60FS"},
-{id:62,name:"180-Day Contract Milestone",start:"2027-01-27",duration:1,level:1,summary:false,progress:0,pred:"61FF",milestone:true}
+{id:62,name:"180-Day Contract Milestone",start:"2027-01-27",duration:1,level:1,summary:false,progress:0,pred:"61FS+10",milestone:true}
 ];
 const DEFAULT_TASKS=JSON.parse(JSON.stringify(tasks));
 // Use a new storage key so incorrect schedules from older versions cannot override the PPT schedule.
@@ -294,7 +294,7 @@ function showSaved(){
   window.__saveStatusTimer=setTimeout(()=>{if(el)el.textContent=""},2200);
 }
 function d(s){return new Date(s+"T00:00:00")}
-function iso(x){return x.toISOString().slice(0,10)}
+function iso(x){return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")}
 function fmt(x){return x.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}
 function finish(t){let x=d(t.start);x.setDate(x.getDate()+t.duration-1);return x}
 function allDates(){return {min:new Date("2026-08-01T00:00:00"),max:new Date("2027-01-27T00:00:00")}}
