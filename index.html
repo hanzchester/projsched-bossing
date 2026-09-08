@@ -41,7 +41,30 @@
 .schedule-map{position:relative;overflow:auto;border:0;background:#fff;max-height:calc(100vh - 260px);min-height:560px}.schedule-map-inner{position:relative;min-width:1840px;min-height:900px;background:#fff}.schedule-scurve-bg{position:absolute;left:0;top:0;width:1840px;height:900px;z-index:0;pointer-events:none}.schedule-map-grid{position:absolute;left:0;top:0;z-index:1;display:grid;grid-template-rows:44px repeat(200,38px);min-width:1840px;pointer-events:none}.schedule-map-day-row{height:44px;display:flex;background:rgba(248,250,252,.95);border-bottom:1px solid #dfe3ea;position:sticky;top:0;z-index:3}.schedule-map-day{width:10px;min-width:10px;height:44px;border-right:1px solid #eef1f5;position:relative;cursor:pointer;pointer-events:auto}.schedule-map-day:hover{background:rgba(37,99,235,.08)}.schedule-map-day strong{position:absolute;top:6px;left:2px;font-size:8px;color:#667085;white-space:nowrap;transform:rotate(-45deg);transform-origin:left top}.schedule-map-row{height:38px;border-bottom:1px solid rgba(226,232,240,.72);background:rgba(255,255,255,.14)}.schedule-map-row.summary-row{background:rgba(248,250,252,.3)}.schedule-map-bars{position:absolute;left:0;top:0;z-index:2;min-width:1840px}.schedule-map-bar{position:absolute;height:22px;top:8px;border-radius:4px;background:rgba(17,59,120,.9);cursor:pointer;box-shadow:inset 0 -1px rgba(0,0,0,.08)}.schedule-map-bar.summary{height:18px;top:10px;background:rgba(55,65,81,.86)}.schedule-map-bar.critical{background:rgba(220,38,38,.92)}.schedule-map-bar.milestone{width:15px!important;height:15px;top:11px;transform:rotate(45deg);background:rgba(124,58,237,.92);border-radius:2px}.schedule-map-label{position:absolute;left:100%;margin-left:6px;top:2px;white-space:nowrap;font-size:10px;color:#334155;pointer-events:none}.schedule-map-section{position:absolute;left:0;right:0;height:38px;z-index:1;pointer-events:none}.map-legend{display:flex;gap:18px;align-items:center;padding:9px 13px;font-size:10px;color:#667085;border-top:1px solid #e5e7eb}.legend-dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}.legend-dot.normal{background:#123b78}.legend-dot.critical{background:#dc2626}.legend-line{display:inline-block;width:22px;border-top:2px solid rgba(37,99,235,.55);margin-right:5px;vertical-align:3px}.scurve-scale-note{margin-left:auto;color:#475467;font-weight:600}
 .critical-map-card{overflow:hidden}.critical-map-title{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:10px;font-size:12px}.critical-map-title span{color:#687386}.critical-list{margin-top:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:7px}.critical-item{border:1px solid #e4e7ec;border-radius:6px;padding:8px 10px;background:#fff;cursor:pointer;font-size:11px}.critical-item:hover{background:#f8fbff;border-color:#93c5fd}.critical-item strong{display:block;font-size:12px;color:#172033}.critical-item span{color:#687386}.scurve-empty{padding:25px;text-align:center;color:#687386}
 .scurve-footer-note{font-size:10px;color:#667085;padding:2px 4px}.map-pdf-btn{margin-left:auto}.critical-map-title{display:flex;align-items:center;gap:12px}.critical-map-title span{flex:1}
-.map-pdf-btn{margin-left:auto}.critical-map-title{display:flex;align-items:center;gap:12px}.critical-map-title span{flex:1}</style>
+.map-pdf-btn{margin-left:auto}.critical-map-title{display:flex;align-items:center;gap:12px}.critical-map-title span{flex:1}
+.map-viewer{position:fixed;inset:0;background:rgba(15,23,42,.58);z-index:100001;display:none;align-items:center;justify-content:center;padding:24px}
+.map-viewer.open{display:flex}
+.map-viewer-card{width:min(1700px,97vw);height:min(900px,94vh);background:#fff;border-radius:12px;box-shadow:0 24px 80px rgba(15,23,42,.28);display:flex;flex-direction:column;overflow:hidden}
+.map-viewer-head{background:#0b1d3a;color:#fff;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.map-viewer-head strong{display:block;font-size:13px}.map-viewer-head span{display:block;color:#cbd5e1;font-size:10px;margin-top:3px}
+.map-viewer-tools{display:flex;align-items:center;gap:7px;padding:9px 12px;border-bottom:1px solid #dfe3ea;background:#f8fafc;flex-wrap:wrap}
+.map-viewer-tools .btn{font-size:11px;padding:6px 10px}.map-viewer-tools span{min-width:52px;text-align:center;font-size:11px;font-weight:700;color:#475467}
+.map-viewport{flex:1;overflow:auto;background:#f8fafc;position:relative;padding:14px}
+.map-viewer-scale{position:relative;transform-origin:top left;margin:0 auto}
+.map-viewer-scale .schedule-map-inner{position:relative!important;overflow:visible!important}
+.map-viewer-scale .schedule-map-grid,.map-viewer-scale .schedule-map-bars{pointer-events:none}
+@media(max-width:700px){.map-viewer{padding:8px}.map-viewer-card{width:100%;height:96vh}.map-viewer-head{padding:10px}.map-viewer-tools{gap:5px}.map-viewer-head .btn{padding:6px 8px}}
+.curve-viewer{position:fixed;inset:0;background:rgba(15,23,42,.58);z-index:100000;display:none;align-items:center;justify-content:center;padding:24px}
+.curve-viewer.open{display:flex}
+.curve-viewer-card{width:min(1500px,96vw);height:min(850px,92vh);background:#fff;border-radius:12px;box-shadow:0 24px 80px rgba(15,23,42,.28);display:flex;flex-direction:column;overflow:hidden}
+.curve-viewer-head{background:#0b1d3a;color:#fff;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.curve-viewer-head strong{display:block;font-size:13px}.curve-viewer-head span{display:block;color:#cbd5e1;font-size:10px;margin-top:3px}
+.curve-viewer-tools{display:flex;align-items:center;gap:7px;padding:9px 12px;border-bottom:1px solid #dfe3ea;background:#f8fafc}
+.curve-viewer-tools .btn{font-size:11px;padding:6px 10px}.curve-viewer-tools span{min-width:52px;text-align:center;font-size:11px;font-weight:700;color:#475467}
+.curve-viewport{flex:1;overflow:auto;background:#f8fafc;position:relative;padding:14px}
+.curve-viewport canvas{display:block;background:#fff;border:1px solid #dfe3ea;margin:0 auto;box-shadow:0 1px 3px rgba(23,32,51,.05)}
+@media(max-width:700px){.curve-viewer{padding:8px}.curve-viewer-card{width:100%;height:96vh}.curve-viewer-head{padding:10px}.curve-viewer-tools{flex-wrap:wrap}.curve-viewer-head .btn{padding:6px 8px}}
+</style>
 
 <style>
 .login-screen{position:fixed;inset:0;background:linear-gradient(135deg,#f5f7fb,#e8eef9);display:flex;align-items:center;justify-content:center;z-index:99999;padding:20px}.login-card{width:min(390px,100%);background:#fff;border:1px solid #dfe3ea;border-radius:14px;padding:32px;box-shadow:0 18px 50px rgba(23,32,51,.14);text-align:center}.login-logo{font-size:28px;font-weight:800;margin-bottom:6px}.login-logo span{color:#2563eb}.login-sub{font-size:13px;color:#687386;margin-bottom:24px}.login-card label{display:block;text-align:left;font-size:12px;font-weight:700;color:#475467;margin:14px 0 6px}.login-card input{width:100%;height:42px;border:1px solid #dfe3ea;border-radius:7px;padding:0 12px;font-size:14px}.login-card input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}.login-card button{width:100%;margin-top:20px;height:42px;border:0;border-radius:7px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}.login-error{min-height:18px;margin-top:12px;font-size:12px;color:#dc2626}.login-screen.hidden{display:none}body.locked{overflow:hidden}.private-badge{font-size:10px;color:#687386;margin-top:18px}
@@ -104,7 +127,7 @@
     </div>
     <div class="scurve-tabs"><div class="scurve-tab active">S-Curve &amp; Construction Map</div></div>
     <div class="scurve-card schedule-map-card">
-      <div class="schedule-map-titlebar"><strong>CONSTRUCTION SCHEDULING MAP WITH PLANNED S-CURVE (180-DAY PLAN)</strong><span id="scurveMeta">All scheduled work • planned cumulative progress • 2F MEPF included</span><button class="btn primary" onclick="exportConstructionMapPDF()">Export Construction Map PDF</button></div>
+      <div class="schedule-map-titlebar"><strong>CONSTRUCTION SCHEDULING MAP WITH PLANNED S-CURVE (180-DAY PLAN)</strong><span id="scurveMeta">All scheduled work • planned cumulative progress • 2F MEPF included</span><button class="btn" onclick="openMapViewer()">View Scheduling Map</button><button class="btn" onclick="openCurveViewer()">View S-Curve</button><button class="btn primary" onclick="exportConstructionMapPDF()">Export Construction Map PDF</button></div>
       <div id="scheduleMap" class="schedule-map">
         <div class="schedule-map-inner" id="scheduleMapInner">
           <canvas id="scheduleSCurveBg" class="schedule-scurve-bg"></canvas>
@@ -120,7 +143,52 @@
     </div>
     <div class="scurve-footer-note">Planned S-Curve is schedule-derived cumulative planned physical progress. It includes all active work packages through MEPF, final works, turnover, and the Day-180 contract completion anchor.</div>
   </div>
+
 </section>
+
+<div id="mapViewer" class="map-viewer" aria-hidden="true">
+  <div class="map-viewer-card">
+    <div class="map-viewer-head">
+      <div>
+        <strong>CONSTRUCTION SCHEDULING MAP — 180-DAY PLAN</strong>
+        <span>Standalone view • full Day 1 → Day 180 width • no website zoom required</span>
+      </div>
+      <button class="btn" onclick="closeMapViewer()">Close</button>
+    </div>
+    <div class="map-viewer-tools">
+      <button class="btn" onclick="mapViewerZoom(-0.1)">−</button>
+      <span id="mapViewerZoomLabel">Fit Width</span>
+      <button class="btn" onclick="mapViewerZoom(0.1)">+</button>
+      <button class="btn primary" onclick="fitMapViewerWidth()">Fit Width</button>
+      <button class="btn" onclick="fitMapViewerAll()">Fit All</button>
+      <button class="btn" onclick="exportConstructionMapPDF()">Download Map PDF</button>
+    </div>
+    <div id="mapViewerViewport" class="map-viewport"></div>
+  </div>
+</div>
+
+<div id="curveViewer" class="curve-viewer" aria-hidden="true">
+  <div class="curve-viewer-card">
+    <div class="curve-viewer-head">
+      <div>
+        <strong>PLANNED S-CURVE — 180-DAY PLAN</strong>
+        <span>Standalone view • Day 1 → Day 180 • no website zoom required</span>
+      </div>
+      <button class="btn" onclick="closeCurveViewer()">Close</button>
+    </div>
+    <div class="curve-viewer-tools">
+      <button class="btn" onclick="curveZoom(-0.1)">−</button>
+      <span id="curveZoomLabel">Fit</span>
+      <button class="btn" onclick="curveZoom(0.1)">+</button>
+      <button class="btn primary" onclick="fitCurveView()">Fit to View</button>
+      <button class="btn" onclick="exportSCurvePDF()">Download S-Curve PDF</button>
+    </div>
+    <div id="curveViewport" class="curve-viewport">
+      <canvas id="curveViewerCanvas"></canvas>
+    </div>
+  </div>
+</div>
+
 <div class="status"><span id="taskCount">0 tasks</span><span id="duration">Project duration: —</span><span id="criticalSummary">Critical Path: —</span><span class="pill" id="complete">0% complete</span></div>
 
 <script>
@@ -465,6 +533,7 @@ function renderSCurve(){
   // Smooth the daily plan with a short moving average, then re-normalize to the Day-180 endpoint.
   const smooth=raw.map((_,i)=>{let a=Math.max(0,i-3),b=Math.min(days-1,i+3),sum=0,n=0;for(let j=a;j<=b;j++){sum+=raw[j];n++}return sum/n});
   const scale=smooth[days-1]||1;const pct=smooth.map(v=>Math.min(100,Math.max(0,v/scale*100)));pct[0]=Math.min(pct[0],raw[0]);pct[days-1]=100;
+  window.__scurvePct=pct.slice();
 
   const totalRows=tasks.length, width=days*px, height=Math.max(620,44+totalRows*38+20);
   inner.style.width=width+"px";inner.style.minHeight=height+"px";canvas.width=width*(window.devicePixelRatio||1);canvas.height=height*(window.devicePixelRatio||1);canvas.style.width=width+"px";canvas.style.height=height+"px";
@@ -488,19 +557,237 @@ function renderSCurve(){
   list.innerHTML=cp.length?cp.map(t=>`<div class="critical-item" onclick="jumpToTask(${t.id})"><strong>Day ${t.ES}–${t.EF} • ${esc(t.name)}</strong><span>${fmt(d(t.ESDate))} → ${fmt(d(t.EFDate))} • ${t.duration} day${t.duration===1?"":"s"} • Float ${t.float??t.totalFloat??0} day(s)</span></div>`).join(""):"<div class='scurve-empty'>Calculate Critical Path first to show the critical activities.</div>";
 }
 function jumpToDateIndex(i){const z=+document.getElementById("zoom").value;openHome();document.getElementById("scrollPane").scrollLeft=Math.max(0,i*z-220);}
-window.addEventListener("resize",()=>{if(document.getElementById("sCurveView").style.display!=="none")renderSCurve()});
+window.addEventListener("resize",()=>{if(document.getElementById("sCurveView").style.display!=="none")renderSCurve();if(document.getElementById("mapViewer")?.classList.contains("open"))fitMapViewerWidth();if(document.getElementById("curveViewer")?.classList.contains("open"))fitCurveView()});
 function goToday(){document.getElementById("scrollPane").scrollLeft=Math.max(0,Math.round((new Date()-new Date("2026-08-01"))/DAY)*+document.getElementById("zoom").value-180)}
 function newProject(){if(confirm("Reset this planner to the original BOSSING CPM schedule? Your current saved changes will be replaced.")){tasks=JSON.parse(JSON.stringify(DEFAULT_TASKS));selected=new Set([tasks.find(t=>!t.summary)?.id||tasks[0]?.id].filter(Boolean));nextId=Math.max(...tasks.map(t=>t.id))+1;calculateCriticalPath();}}
 function saveProject(){persist();alert("Schedule saved in this browser.")}
 function exportCSV(){let csv="ID,Task Name,Duration,Start,Finish,Predecessor,Progress\\n"+tasks.map(t=>[t.id,`"${t.name.replaceAll('"','""')}"`,t.duration,t.start,iso(finish(t)),t.pred||"",t.progress||0].join(",")).join("\\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="project-schedule.csv";a.click()}
 
+
+let curveViewZoom=1;
+
+function getSCurveData(){
+  if(Array.isArray(window.__scurvePct)&&window.__scurvePct.length===180)return window.__scurvePct.slice();
+  renderSCurve();
+  return Array.isArray(window.__scurvePct)?window.__scurvePct.slice():[];
+}
+
+function drawStandaloneSCurve(canvas, scale=1){
+  const pct=getSCurveData();
+  if(!pct.length)return;
+  const baseW=1500, baseH=620;
+  const W=Math.round(baseW*scale), H=Math.round(baseH*scale);
+  const ratio=window.devicePixelRatio||1;
+  canvas.width=W*ratio; canvas.height=H*ratio;
+  canvas.style.width=W+"px"; canvas.style.height=H+"px";
+  const ctx=canvas.getContext("2d");
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
+
+  const left=78*scale,right=32*scale,top=44*scale,bottom=58*scale;
+  const cw=W-left-right,ch=H-top-bottom;
+
+  ctx.strokeStyle="#dfe3ea";ctx.lineWidth=1;
+  [0,25,50,75,100].forEach(v=>{
+    const y=top+ch-(v/100)*ch;
+    ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(W-right,y);ctx.stroke();
+    ctx.fillStyle="#64748b";ctx.font=`${11*scale}px Segoe UI,Arial`;
+    ctx.textAlign="right";ctx.fillText(v+"%",left-10*scale,y+4*scale);
+  });
+
+  const pts=pct.map((v,i)=>({
+    x:left+(i/179)*cw,
+    y:top+ch-(v/100)*ch
+  }));
+
+  // light area
+  ctx.save();ctx.globalAlpha=.08;ctx.fillStyle="#2563eb";
+  ctx.beginPath();ctx.moveTo(pts[0].x,top+ch);ctx.lineTo(pts[0].x,pts[0].y);
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+    const c1x=p1.x+(p2.x-p0.x)/6,c1y=p1.y+(p2.y-p0.y)/6;
+    const c2x=p2.x-(p3.x-p1.x)/6,c2y=p2.y-(p3.y-p1.y)/6;
+    ctx.bezierCurveTo(c1x,c1y,c2x,c2y,p2.x,p2.y);
+  }
+  ctx.lineTo(pts[pts.length-1].x,top+ch);ctx.closePath();ctx.fill();ctx.restore();
+
+  // smooth curve
+  ctx.save();ctx.strokeStyle="#2563eb";ctx.globalAlpha=.62;ctx.lineWidth=3*scale;
+  ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+    const c1x=p1.x+(p2.x-p0.x)/6,c1y=p1.y+(p2.y-p0.y)/6;
+    const c2x=p2.x-(p3.x-p1.x)/6,c2y=p2.y-(p3.y-p1.y)/6;
+    ctx.bezierCurveTo(c1x,c1y,c2x,c2y,p2.x,p2.y);
+  }
+  ctx.stroke();ctx.restore();
+
+  // checkpoint labels
+  ctx.fillStyle="#173b78";ctx.font=`600 ${11*scale}px Segoe UI,Arial`;ctx.textAlign="center";
+  [0,30,60,90,120,150,179].forEach(i=>{
+    const p=pts[i];ctx.fillText(Math.round(pct[i])+"%",p.x,Math.max(18*scale,p.y-10*scale));
+  });
+
+  ctx.fillStyle="#172033";ctx.font=`700 ${13*scale}px Segoe UI,Arial`;ctx.textAlign="left";
+  ctx.fillText("PLANNED S-CURVE",left,22*scale);
+  ctx.fillStyle="#64748b";ctx.font=`${10*scale}px Segoe UI,Arial`;
+  ctx.fillText("Cumulative planned physical progress",left,36*scale);
+
+  ctx.fillStyle="#64748b";ctx.font=`700 ${11*scale}px Segoe UI,Arial`;
+  ctx.textAlign="left";ctx.fillText("DAY 1",left,H-20*scale);
+  ctx.textAlign="right";ctx.fillText("DAY 180",W-right,H-20*scale);
+  ctx.textAlign="center";
+  [0,30,60,90,120,150,179].forEach(i=>{
+    const x=left+(i/179)*cw;
+    ctx.fillText("Day "+(i+1),x,H-6*scale);
+  });
+}
+
+let mapViewerZoomLevel=1;
+
+function openMapViewer(){
+  const viewer=document.getElementById("mapViewer"),vp=document.getElementById("mapViewerViewport");
+  if(!viewer||!vp)return;
+  renderSCurve();
+  const source=document.getElementById("scheduleMapInner");
+  if(!source)return;
+  vp.innerHTML="";
+  const wrap=document.createElement("div");
+  wrap.className="map-viewer-scale";
+  const clone=source.cloneNode(true);
+  clone.id="mapViewerInner";
+  wrap.appendChild(clone);
+  vp.appendChild(wrap);
+  viewer.classList.add("open");viewer.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  fitMapViewerWidth();
+}
+
+function closeMapViewer(){
+  const viewer=document.getElementById("mapViewer");
+  if(!viewer)return;
+  viewer.classList.remove("open");viewer.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+}
+
+function applyMapViewerZoom(){
+  const vp=document.getElementById("mapViewerViewport"),wrap=vp?.querySelector(".map-viewer-scale"),inner=wrap?.querySelector(".schedule-map-inner");
+  if(!vp||!wrap||!inner)return;
+  const naturalW=inner.offsetWidth||1800, naturalH=inner.offsetHeight||900;
+  wrap.style.width=naturalW*mapViewerZoomLevel+"px";
+  wrap.style.height=naturalH*mapViewerZoomLevel+"px";
+  wrap.style.transform=`scale(${mapViewerZoomLevel})`;
+  const label=document.getElementById("mapViewerZoomLabel");
+  if(label)label.textContent=Math.round(mapViewerZoomLevel*100)+"%";
+  requestAnimationFrame(()=>{
+    vp.scrollLeft=Math.max(0,(wrap.offsetWidth-vp.clientWidth)/2);
+    vp.scrollTop=0;
+  });
+}
+
+function fitMapViewerWidth(){
+  const vp=document.getElementById("mapViewerViewport"),inner=vp?.querySelector(".schedule-map-inner");
+  if(!vp||!inner)return;
+  const naturalW=inner.offsetWidth||1800;
+  mapViewerZoomLevel=Math.max(.25,Math.min(1.5,(vp.clientWidth-28)/naturalW));
+  applyMapViewerZoom();
+  const label=document.getElementById("mapViewerZoomLabel");
+  if(label)label.textContent="Fit Width";
+}
+
+function fitMapViewerAll(){
+  const vp=document.getElementById("mapViewerViewport"),inner=vp?.querySelector(".schedule-map-inner");
+  if(!vp||!inner)return;
+  const naturalW=inner.offsetWidth||1800,naturalH=inner.offsetHeight||900;
+  mapViewerZoomLevel=Math.max(.12,Math.min(1.5,Math.min((vp.clientWidth-28)/naturalW,(vp.clientHeight-28)/naturalH)));
+  applyMapViewerZoom();
+  const label=document.getElementById("mapViewerZoomLabel");
+  if(label)label.textContent="Fit All";
+}
+
+function mapViewerZoom(delta){
+  mapViewerZoomLevel=Math.max(.25,Math.min(2.5,mapViewerZoomLevel+delta));
+  applyMapViewerZoom();
+}
+
+function openCurveViewer(){
+  const viewer=document.getElementById("curveViewer");
+  if(!viewer)return;
+  viewer.classList.add("open");viewer.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+  fitCurveView();
+}
+
+function closeCurveViewer(){
+  const viewer=document.getElementById("curveViewer");
+  if(!viewer)return;
+  viewer.classList.remove("open");viewer.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+}
+
+function fitCurveView(){
+  const vp=document.getElementById("curveViewport"),canvas=document.getElementById("curveViewerCanvas");
+  if(!vp||!canvas)return;
+  const available=Math.max(300,vp.clientWidth-28);
+  curveViewZoom=Math.max(.35,Math.min(1.5,available/1500));
+  drawStandaloneSCurve(canvas,curveViewZoom);
+  document.getElementById("curveZoomLabel").textContent=Math.round(curveViewZoom*100)+"%";
+  requestAnimationFrame(()=>{vp.scrollLeft=Math.max(0,(canvas.offsetWidth-vp.clientWidth)/2);vp.scrollTop=0});
+}
+
+function curveZoom(delta){
+  const canvas=document.getElementById("curveViewerCanvas");
+  if(!canvas)return;
+  curveViewZoom=Math.max(.35,Math.min(2.5,curveViewZoom+delta));
+  drawStandaloneSCurve(canvas,curveViewZoom);
+  document.getElementById("curveZoomLabel").textContent=Math.round(curveViewZoom*100)+"%";
+  const vp=document.getElementById("curveViewport");
+  requestAnimationFrame(()=>{vp.scrollLeft=Math.max(0,(canvas.offsetWidth-vp.clientWidth)/2);vp.scrollTop=0});
+}
+
+function exportSCurvePDF(){
+  const pct=getSCurveData();
+  if(!pct.length){alert("S-Curve is not available yet.");return}
+  const c=document.createElement("canvas");
+  drawStandaloneSCurve(c,1);
+  const img=c.toDataURL("image/png");
+  const win=window.open("","_blank");
+  if(!win){alert("Please allow pop-ups for PDF export.");return}
+  win.document.write(`<!doctype html><html><head><title>Planned S-Curve — 180-Day Plan</title>
+  <style>@page{size:A4 landscape;margin:10mm}html,body{margin:0;padding:0;font-family:Arial,Segoe UI,sans-serif;color:#172033}
+  h1{font-size:17px;margin:0 0 3px}p{font-size:9px;color:#667085;margin:0 0 8px}
+  .chart{width:100%;border:1px solid #dfe3ea}.chart img{display:block;width:100%;height:auto}
+  .foot{font-size:8px;color:#667085;margin-top:6px;display:flex;justify-content:space-between}</style></head><body>
+  <h1>Planned S-Curve — 180-Day Construction Plan</h1>
+  <p>2-Storey Apartment Building • August 1, 2026 – January 27, 2027 • Day 180 = 100%</p>
+  <div class="chart"><img src="${img}"></div>
+  <div class="foot"><span>Cumulative planned physical progress</span><strong>180-Day Contract Window</strong></div>
+  <script>window.onload=()=>{setTimeout(()=>window.print(),300)}<\/script></body></html>`);
+  win.document.close();
+}
+
 function exportConstructionMapPDF(){
   renderSCurve();
   const inner=document.getElementById("scheduleMapInner");
   if(!inner){alert("Construction map is not available yet. Open the S-Curve tab first.");return}
-  const width=inner.scrollWidth||inner.offsetWidth;
-  const height=inner.scrollHeight||inner.offsetHeight;
+
+  /*
+    PRINT LAYOUT FIX
+    The live map is 1800px wide (180 days × 10px/day) and uses 38px rows.
+    On A3 portrait, the old export was height-limited first, so the whole map
+    became too small and left a large unused area on the right.
+    For print only, compress the row pitch to 32px and reposition the bars to
+    the same rows. This keeps the timeline intact while letting the A3 page
+    use its width much better.
+  */
+  const naturalW=1800;
+  const taskCount=inner.querySelectorAll("#scheduleMapGrid .schedule-map-row").length || tasks.length;
+  const printRowH=32;
+  const printHeaderH=44;
+  const naturalH=printHeaderH + taskCount*printRowH + 20;
   const clone=inner.cloneNode(true);
+
   const srcCanvas=inner.querySelector("#scheduleSCurveBg");
   const clonedCanvas=clone.querySelector("#scheduleSCurveBg");
   if(srcCanvas&&clonedCanvas){
@@ -510,57 +797,78 @@ function exportConstructionMapPDF(){
     clonedCanvas.replaceWith(img);
   }
 
+  /* Match the print row pitch so bars stay aligned with their activities. */
+  clone.querySelectorAll(".schedule-map-bar").forEach(bar=>{
+    const oldTop=parseFloat(bar.style.top)||0;
+    const row=Math.max(0,Math.round((oldTop-52)/38));
+    bar.style.top=(printHeaderH + row*printRowH + 5)+"px";
+    bar.style.height=bar.classList.contains("summary")?"17px":"19px";
+  });
+
   const win=window.open("","_blank");
   if(!win){alert("Please allow pop-ups for PDF export.");return}
 
   win.document.write(`<!doctype html><html><head><title>Construction Scheduling Map + S-Curve</title><style>
-  @page{size:A3 landscape;margin:8mm}
+  @page{size:A3 portrait;margin:8mm}
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;background:#fff;font-family:Arial,Segoe UI,sans-serif;color:#172033}
-  body{width:100%;overflow:hidden}
-  .print-wrap{width:404mm;height:281mm;margin:0 auto;overflow:hidden}
-  .print-title{font-size:15px;font-weight:700;margin:0 0 1.5mm}
-  .print-sub{font-size:7.5px;color:#667085;margin:0 0 2.5mm}
-  .map-viewport{width:404mm;height:259mm;overflow:hidden;position:relative;border:1px solid #cbd5e1;background:#fff}
+  html,body{width:100%;height:100%;overflow:hidden}
+  body{display:flex;justify-content:center;align-items:flex-start}
+  .print-wrap{width:281mm;height:404mm;overflow:hidden;padding:0;margin:0}
+  .print-title{font-size:14px;font-weight:700;margin:0 0 1.5mm}
+  .print-sub{font-size:7px;color:#667085;margin:0 0 2.5mm}
+  .map-viewport{width:281mm;height:374mm;overflow:hidden;position:relative;border:1px solid #cbd5e1;background:#fff}
   .map-scale{position:absolute;left:0;top:0;transform-origin:top left}
-  .schedule-map-inner{position:relative!important;width:${width}px!important;height:${height}px!important;min-height:${height}px!important;overflow:visible!important}
-  .schedule-scurve-bg,.print-scurve-image{position:absolute!important;inset:0!important;width:${width}px!important;height:${height}px!important;z-index:0!important}
-  .schedule-map-grid,.schedule-map-bars{position:absolute!important;inset:0!important;width:${width}px!important;height:${height}px!important;z-index:1!important}
-  .schedule-map-grid{pointer-events:none}
-  .schedule-map-row{height:22px!important;border-bottom:1px solid #e5e7eb}
-  .schedule-map-day-row{height:28px!important;display:flex;border-bottom:1px solid #cbd5e1;background:#f8fafc}
-  .schedule-map-day{width:10px!important;min-width:10px!important;height:28px!important;border-right:1px solid rgba(148,163,184,.15);font-size:6px!important;text-align:center}
-  .schedule-map-day strong{display:block;padding-top:3px;line-height:8px;white-space:nowrap}
-  .schedule-map-bar{position:absolute;height:14px!important;border-radius:3px;background:#3b82f6;color:#fff;overflow:visible;z-index:3}
-  .schedule-map-bar.critical{background:#dc2626}
-  .schedule-map-bar.summary{height:10px!important;background:#475569}
-  .schedule-map-label{position:absolute;left:calc(100% + 3px);top:1px;color:#334155;font-size:6.2px!important;line-height:9px;white-space:nowrap}
-  .schedule-map-bar.critical .schedule-map-label{color:#991b1b;font-weight:600}
+  .schedule-map-inner{position:relative!important;width:${naturalW}px!important;height:${naturalH}px!important;min-width:${naturalW}px!important;min-height:${naturalH}px!important;overflow:visible!important;background:#fff!important}
+  .schedule-scurve-bg,.print-scurve-image{position:absolute!important;left:0!important;top:0!important;width:${naturalW}px!important;height:${naturalH}px!important;z-index:0!important}
+  .schedule-map-grid,.schedule-map-bars{position:absolute!important;left:0!important;top:0!important;width:${naturalW}px!important;height:${naturalH}px!important;min-width:0!important;z-index:2!important}
+  .schedule-map-grid{display:block!important}
+  .schedule-map-grid .schedule-map-day-row{width:${naturalW}px!important;height:44px!important;display:flex!important;position:absolute!important;left:0!important;top:0!important}
+  .schedule-map-day{width:10px!important;min-width:10px!important;height:44px!important;font-size:8px!important}
+  .schedule-map-day strong{font-size:8px!important;line-height:9px!important;padding-top:5px!important;white-space:nowrap!important}
+  .schedule-map-grid .schedule-map-row{display:block!important;position:absolute!important;left:0!important;width:${naturalW}px!important;height:${printRowH}px!important;min-height:${printRowH}px!important;margin:0!important;border-bottom:1px solid #e5e7eb!important;background:rgba(255,255,255,.14)!important}
+  .schedule-map-grid .schedule-map-row:nth-child(2){top:44px!important}
+  .schedule-map-grid .schedule-map-row:nth-child(n+3){top:calc(44px + (var(--row-index) * ${printRowH}px))}
+  .schedule-map-bars{pointer-events:none!important}
+  .schedule-map-bars .schedule-map-bar{display:block!important;visibility:visible!important;position:absolute!important;border-radius:4px!important;overflow:visible!important;z-index:3!important}
+  .schedule-map-bars .schedule-map-bar:not(.summary){height:19px!important;background:rgba(17,59,120,.9)!important;border-radius:4px!important;box-shadow:inset 0 -1px rgba(0,0,0,.08)!important}
+  .schedule-map-bars .schedule-map-bar.summary{height:17px!important;background:rgba(55,65,81,.86)!important;border-radius:4px!important}
+  .schedule-map-bars .schedule-map-bar.critical{background:rgba(220,38,38,.92)!important}
+  .schedule-map-bars .schedule-map-bar.milestone{width:15px!important;height:15px!important;background:rgba(124,58,237,.92)!important;border-radius:2px!important;transform:rotate(45deg)!important}
+  .schedule-map-label{position:absolute!important;left:calc(100% + 5px)!important;top:1px!important;color:#334155!important;font-size:6.5px!important;line-height:8px!important;white-space:nowrap!important}
+  .schedule-map-bar.critical .schedule-map-label{color:#991b1b!important;font-weight:600!important}
   .print-footer{font-size:6.5px;color:#667085;margin-top:1.5mm;display:flex;justify-content:space-between}
   .print-footer span:last-child{font-weight:600}
-  @media print{.map-viewport{border:1px solid #cbd5e1}}
+  @media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}.map-viewport{border:1px solid #cbd5e1}}
   </style></head><body>
   <div class="print-wrap">
     <div class="print-title">Construction Scheduling Map + Planned S-Curve</div>
     <div class="print-sub">2-Storey Apartment • 180-Day Contract Window • August 1, 2026 – January 27, 2027</div>
     <div class="map-viewport"><div class="map-scale">${clone.outerHTML}</div></div>
-    <div class="print-footer"><span>Critical activities: red • Scheduled work: blue • Planned S-curve: low opacity</span><span>A3 Landscape • Fit to one page</span></div>
+    <div class="print-footer"><span>Critical activities: red • Scheduled work: blue • Planned S-curve: low opacity</span><span>A3 Portrait • Fit to one page</span></div>
   </div>
   <script>
     window.onload=()=>{
       const wrap=document.querySelector('.map-scale');
       const viewport=document.querySelector('.map-viewport');
-      const naturalW=${width}, naturalH=${height};
-      const availableW=viewport.clientWidth, availableH=viewport.clientHeight;
+      const rows=[...wrap.querySelectorAll('.schedule-map-grid .schedule-map-row')];
+      rows.forEach((row,i)=>{
+        row.style.top=(${printHeaderH} + i*${printRowH})+'px';
+      });
+
+      const naturalW=${naturalW}, naturalH=${naturalH};
+      const availableW=viewport.clientWidth;
+      const availableH=viewport.clientHeight;
       const scale=Math.min(availableW/naturalW,availableH/naturalH);
-      wrap.style.transform='scale('+scale+')';
       wrap.style.width=naturalW+'px';
       wrap.style.height=naturalH+'px';
-      setTimeout(()=>window.print(),500);
+      wrap.style.transform='scale('+scale+')';
+      setTimeout(()=>window.print(),700);
     };
   <\/script></body></html>`);
   win.document.close();
 }
+
 function exportPDF(){
   const title=document.getElementById("projectName").textContent;
   const rows=tasks.map((t,i)=>`<tr><td>${i+1}</td><td style="padding-left:${t.level*18+6}px">${esc(t.name)}</td><td>${t.duration}</td><td>${t.start}</td><td>${iso(finish(t))}</td><td>${t.pred||"—"}</td><td>${t.progress||0}%</td></tr>`).join("");
